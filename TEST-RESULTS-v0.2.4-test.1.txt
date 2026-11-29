@@ -1,0 +1,3155 @@
+Coast Forge Importer v0.2.4-test.1 — local QA
+
+Baseline v0.2.3: 223/223 passed. Candidate: 284/284 (61 new).
+All prior runtime scripts byte-identical. No removed files.
+Changed existing files: README.md, module.json, tests/v023-release-smoke.test.mjs
+Historical smoke test checks the archived v0.2.3 manifest; no historical assertions removed.
+All scripts passed node --check.
+Actual Foundry / Midi-QOL / Aura Effects / player and GM live tests NOT run here.
+The local suite uses an independent vendor test double. Runtime startup probe must pass on actual clients.
+
+=== BASELINE ===
+TAP version 13
+# Coast Forge | Error: Living Strategy — TEST (Artist 3–5): unresolved or conflicting summon actorRef 'missing'.
+#     at file:///tmp/cfi24/scripts/actors.mjs:50:95
+#     at Array.map (<anonymous>)
+#     at resolveSummonRefs (file:///tmp/cfi24/scripts/actors.mjs:38:22)
+#     at openImporter (file:///tmp/cfi24/scripts/main.mjs:381:22)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/actor-import-workflow.test.mjs:20:150)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Coast Forge | Error: Aura-Import benötigt das aktive Modul Aura Effects 1.5.2 (Foundry v13). Normale Imports sind weiterhin möglich.
+#     at checkAuraDependency (file:///tmp/cfi24/scripts/auras.mjs:54:47)
+#     at openImporter (file:///tmp/cfi24/scripts/main.mjs:388:29)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/actor-import-workflow.test.mjs:22:167)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Coast Forge | Error: Aura preflight failed: Coast Forge — Golden Guard (AURA TEST): Aura Golden Guard (TEST): custom effect type was lost.; Coast Forge — Crimson Dread (AURA TEST): Aura Crimson Dread (TEST): custom effect type was lost.; Coast Forge — Violet Field (AURA TEST): Aura Violet Field (TEST): custom effect type was lost.; Coast Forge — Blue Ward (ACTIVITY TEST): Aura Blue Ward (TEST): custom effect type was lost.
+#     at openImporter (file:///tmp/cfi24/scripts/main.mjs:393:71)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/actor-import-workflow.test.mjs:24:402)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: actual importer creates NPCs first and then one world feature with real actor UUIDs
+ok 1 - actual importer creates NPCs first and then one world feature with real actor UUIDs
+  ---
+  duration_ms: 21.272885
+  type: 'test'
+  ...
+# Subtest: cancelled second preview writes neither actors nor items
+ok 2 - cancelled second preview writes neither actors nor items
+  ---
+  duration_ms: 5.769667
+  type: 'test'
+  ...
+# Subtest: actor-only actual import skips item preview and world Item creation
+ok 3 - actor-only actual import skips item preview and world Item creation
+  ---
+  duration_ms: 5.661204
+  type: 'test'
+  ...
+# Subtest: reimport reuses actors and skips correctly linked Item
+ok 4 - reimport reuses actors and skips correctly linked Item
+  ---
+  duration_ms: 8.440729
+  type: 'test'
+  ...
+# Subtest: bad local reference blocks both previews and all writes
+ok 5 - bad local reference blocks both previews and all writes
+  ---
+  duration_ms: 2.102088
+  type: 'test'
+  ...
+# Subtest: aura import blocks before preview and writes when dependency missing; ordinary import still works
+ok 6 - aura import blocks before preview and writes when dependency missing; ordinary import still works
+  ---
+  duration_ms: 7.140195
+  type: 'test'
+  ...
+# Subtest: actual aura import pipeline stores four native typed effects and previews configuration
+ok 7 - actual aura import pipeline stores four native typed effects and previews configuration
+  ---
+  duration_ms: 3.122951
+  type: 'test'
+  ...
+# Subtest: invalid aura model conversion blocks the complete import before any writes
+ok 8 - invalid aura model conversion blocks the complete import before any writes
+  ---
+  duration_ms: 1.346974
+  type: 'test'
+  ...
+# Subtest: actor-only imports are accepted; old item-only schema unchanged
+ok 9 - actor-only imports are accepted; old item-only schema unchanged
+  ---
+  duration_ms: 7.119345
+  type: 'test'
+  ...
+# Subtest: malformed actors and duplicate refs/names rejected
+ok 10 - malformed actors and duplicate refs/names rejected
+  ---
+  duration_ms: 7.281929
+  type: 'test'
+  ...
+# Subtest: builds native NPCs, embedded activities, immunities and unlinked tokens
+ok 11 - builds native NPCs, embedded activities, immunities and unlinked tokens
+  ---
+  duration_ms: 3.01545
+  type: 'test'
+  ...
+# Subtest: three separate activities and multi-profile chooser resolve all six UUID links, preserving settings
+ok 12 - three separate activities and multi-profile chooser resolve all six UUID links, preserving settings
+  ---
+  duration_ms: 1.688697
+  type: 'test'
+  ...
+# Subtest: missing, conflicting and non-summon refs fail before creation
+ok 13 - missing, conflicting and non-summon refs fail before creation
+  ---
+  duration_ms: 3.916974
+  type: 'test'
+  ...
+# Subtest: native external UUID is preserved and embedded summon links resolve
+ok 14 - native external UUID is preserved and embedded summon links resolve
+  ---
+  duration_ms: 1.12493
+  type: 'test'
+  ...
+# Subtest: existing matching Actor is reused; name collision and ID collision rejected
+ok 15 - existing matching Actor is reused; name collision and ID collision rejected
+  ---
+  duration_ms: 0.544888
+  type: 'test'
+  ...
+# Subtest: portrait inherits to token unless explicit token artwork, raw effects normalize
+ok 16 - portrait inherits to token unless explicit token artwork, raw effects normalize
+  ---
+  duration_ms: 0.687232
+  type: 'test'
+  ...
+# Subtest: actor folder destination rejects item folder
+ok 17 - actor folder destination rejects item folder
+  ---
+  duration_ms: 0.481253
+  type: 'test'
+  ...
+# Subtest: creation checks exact UUID, preserves selected portrait, refuses stale target
+ok 18 - creation checks exact UUID, preserves selected portrait, refuses stale target
+  ---
+  duration_ms: 2.517091
+  type: 'test'
+  ...
+# Subtest: actor create UUID mismatch stops subsequent actors
+ok 19 - actor create UUID mismatch stops subsequent actors
+  ---
+  duration_ms: 2.417812
+  type: 'test'
+  ...
+# Subtest: skipped item with stale summon profiles must be updated
+ok 20 - skipped item with stale summon profiles must be updated
+  ---
+  duration_ms: 9.362614
+  type: 'test'
+  ...
+# Subtest: advanced fixture parses, builds flags and preserves four native activities and resolved UUIDs
+ok 21 - advanced fixture parses, builds flags and preserves four native activities and resolved UUIDs
+  ---
+  duration_ms: 10.244508
+  type: 'test'
+  ...
+# Subtest: invalid config and unsupported resource profiles are rejected before writes
+ok 22 - invalid config and unsupported resource profiles are rejected before writes
+  ---
+  duration_ms: 12.640979
+  type: 'test'
+  ...
+# Subtest: legacy fixture stays native and does not receive managed flag
+ok 23 - legacy fixture stays native and does not receive managed flag
+  ---
+  duration_ms: 1.381706
+  type: 'test'
+  ...
+# Subtest: level boundaries and multiclass caster use class level and actual PB
+ok 24 - level boundaries and multiclass caster use class level and actual PB
+  ---
+  duration_ms: 1.33788
+  type: 'test'
+  ...
+# Subtest: vanguard scaling retains attack and native enchantment, replaces only selected damage type
+ok 25 - vanguard scaling retains attack and native enchantment, replaces only selected damage type
+  ---
+  duration_ms: 6.163498
+  type: 'test'
+  ...
+# Subtest: guardian scales attack, temp HP and DR guidance without removing other activities
+ok 26 - guardian scales attack, temp HP and DR guidance without removing other activities
+  ---
+  duration_ms: 1.742367
+  type: 'test'
+  ...
+# Subtest: artillery normal and area damage scale independently without losing save or template
+ok 27 - artillery normal and area damage scale independently without losing save or template
+  ---
+  duration_ms: 5.066701
+  type: 'test'
+  ...
+# Subtest: snapshot updates AC, HP, speed, all six save modifiers and ownership metadata
+ok 28 - snapshot updates AC, HP, speed, all six save modifiers and ownership metadata
+  ---
+  duration_ms: 1.245071
+  type: 'test'
+  ...
+# Subtest: linked templates, invalid types, missing activities and malformed rules fail closed
+ok 29 - linked templates, invalid types, missing activities and malformed rules fail closed
+  ---
+  duration_ms: 1.169016
+  type: 'test'
+  ...
+# Subtest: active capacity is scoped by owner and group across scenes; dead tokens do not occupy slots
+ok 30 - active capacity is scoped by owner and group across scenes; dead tokens do not occupy slots
+  ---
+  duration_ms: 1.220693
+  type: 'test'
+  ...
+# Subtest: mixed placement uses one resource and creates each selected profile once
+ok 31 - mixed placement uses one resource and creates each selected profile once
+  ---
+  duration_ms: 0.45897
+  type: 'test'
+  ...
+# Subtest: partial placement cancellation rolls back only batch without spending a use
+ok 32 - partial placement cancellation rolls back only batch without spending a use
+  ---
+  duration_ms: 0.263035
+  type: 'test'
+  ...
+# Subtest: capacity rejection never starts placement
+ok 33 - capacity rejection never starts placement
+  ---
+  duration_ms: 0.2333
+  type: 'test'
+  ...
+# Subtest: resource changes during placement and consumption failures roll back tokens
+ok 34 - resource changes during placement and consumption failures roll back tokens
+  ---
+  duration_ms: 0.178879
+  type: 'test'
+  ...
+# Subtest: rollback permission failure explicitly reports manual repair
+ok 35 - rollback permission failure explicitly reports manual repair
+  ---
+  duration_ms: 0.244728
+  type: 'test'
+  ...
+# Subtest: hooks only intercept explicitly managed summons; stale chat placements blocked
+ok 36 - hooks only intercept explicitly managed summons; stale chat placements blocked
+  ---
+  duration_ms: 0.788945
+  type: 'test'
+  ...
+# Subtest: manager coordinates native placement hooks end-to-end in a mocked world
+ok 37 - manager coordinates native placement hooks end-to-end in a mocked world
+  ---
+  duration_ms: 3.780849
+  type: 'test'
+  ...
+# Subtest: all four fixtures compile to custom Aura Effects type with original base type, not flags-only
+ok 38 - all four fixtures compile to custom Aura Effects type with original base type, not flags-only
+  ---
+  duration_ms: 2.781308
+  type: 'test'
+  ...
+# Subtest: allied scaling uses source roll data, self, deterministic strongest formula and no stacking
+ok 39 - allied scaling uses source roll data, self, deterministic strongest formula and no stacking
+  ---
+  duration_ms: 0.316856
+  type: 'test'
+  ...
+# Subtest: enemy debuff never affects self; any target excludes only source in test
+ok 40 - enemy debuff never affects self; any target excludes only source in test
+  ---
+  duration_ms: 1.3181
+  type: 'test'
+  ...
+# Subtest: activity-linked aura preserves effect ID, self target, one item use and LR recovery
+ok 41 - activity-linked aura preserves effect ID, self target, one item use and LR recovery
+  ---
+  duration_ms: 0.353561
+  type: 'test'
+  ...
+# Subtest: colors, opacity, visibility, collision settings and formula passthrough are independently configurable
+ok 42 - colors, opacity, visibility, collision settings and formula passthrough are independently configurable
+  ---
+  duration_ms: 0.738048
+  type: 'test'
+  ...
+# Subtest: invalid configuration and arbitrary scripts/dice fail closed
+ok 43 - invalid configuration and arbitrary scripts/dice fail closed
+  ---
+  duration_ms: 0.317607
+  type: 'test'
+  ...
+# Subtest: shorthand rejects mixed raw fields, duration, turn timers and executable changes
+ok 44 - shorthand rejects mixed raw fields, duration, turn timers and executable changes
+  ---
+  duration_ms: 1.137899
+  type: 'test'
+  ...
+# Subtest: raw typed aura is accepted without timers but scripts and durations are rejected
+ok 45 - raw typed aura is accepted without timers but scripts and durations are rejected
+  ---
+  duration_ms: 0.87212
+  type: 'test'
+  ...
+# Subtest: actor-direct and embedded item effects both compile; dependency detection walks both
+ok 46 - actor-direct and embedded item effects both compile; dependency detection walks both
+  ---
+  duration_ms: 0.95218
+  type: 'test'
+  ...
+# Subtest: normal item imports do not depend on Aura Effects
+ok 47 - normal item imports do not depend on Aura Effects
+  ---
+  duration_ms: 0.37927
+  type: 'test'
+  ...
+# Subtest: dependency must be active, exact supported version and data model registered
+ok 48 - dependency must be active, exact supported version and data model registered
+  ---
+  duration_ms: 0.802045
+  type: 'test'
+  ...
+# Subtest: native model round trip detects lost type, radius, disposition or color
+ok 49 - native model round trip detects lost type, radius, disposition or color
+  ---
+  duration_ms: 0.613631
+  type: 'test'
+  ...
+# Subtest: runtime disabled does not load or register hooks
+ok 50 - runtime disabled does not load or register hooks
+  ---
+  duration_ms: 0.154783
+  type: 'test'
+  ...
+# Subtest: optional runtime loads and exposes manager only when enabled
+ok 51 - optional runtime loads and exposes manager only when enabled
+  ---
+  duration_ms: 0.115344
+  type: 'test'
+  ...
+# Subtest: runtime load and registration errors are isolated and reported
+ok 52 - runtime load and registration errors are isolated and reported
+  ---
+  duration_ms: 0.292329
+  type: 'test'
+  ...
+# Subtest: partial summon hook registration is removed if startup fails
+ok 53 - partial summon hook registration is removed if startup fails
+  ---
+  duration_ms: 13.703215
+  type: 'test'
+  ...
+# Subtest: preview item picker propagates inherited art, effect picker sets independent custom image
+ok 54 - preview item picker propagates inherited art, effect picker sets independent custom image
+  ---
+  duration_ms: 6.298871
+  type: 'test'
+  ...
+# Subtest: preview cancel and stale picker callbacks cause no document writes
+ok 55 - preview cancel and stale picker callbacks cause no document writes
+  ---
+  duration_ms: 1.073743
+  type: 'test'
+  ...
+# Subtest: icon-only repairs existing legacy effects and changes individual effect without replacing rules
+ok 56 - icon-only repairs existing legacy effects and changes individual effect without replacing rules
+  ---
+  duration_ms: 2.229589
+  type: 'test'
+  ...
+# Subtest: Foundry validation may install non-configurable legacy icon accessors on its input
+ok 57 - Foundry validation may install non-configurable legacy icon accessors on its input
+  ---
+  duration_ms: 1.288054
+  type: 'test'
+  ...
+# Subtest: missing and generic icons inherit item image, with mechanics intact
+ok 58 - missing and generic icons inherit item image, with mechanics intact
+  ---
+  duration_ms: 2.066163
+  type: 'test'
+  ...
+# Subtest: native status and explicit non-generic artwork retain original
+ok 59 - native status and explicit non-generic artwork retain original
+  ---
+  duration_ms: 0.279199
+  type: 'test'
+  ...
+# Subtest: compendium original flag protects even generic SVG
+ok 60 - compendium original flag protects even generic SVG
+  ---
+  duration_ms: 0.207612
+  type: 'test'
+  ...
+# Subtest: custom and original override inheritance, reset restores per-effect default
+ok 61 - custom and original override inheritance, reset restores per-effect default
+  ---
+  duration_ms: 0.320842
+  type: 'test'
+  ...
+# Subtest: cancel leaves item data unchanged, invalid paths and rows rejected
+ok 62 - cancel leaves item data unchanged, invalid paths and rows rejected
+  ---
+  duration_ms: 0.307061
+  type: 'test'
+  ...
+# Subtest: icon-only uses actual existing effects, repairs legacy and propagates inherited
+ok 63 - icon-only uses actual existing effects, repairs legacy and propagates inherited
+  ---
+  duration_ms: 0.424397
+  type: 'test'
+  ...
+# Subtest: icon-only can change a single effect with no parent selection
+ok 64 - icon-only can change a single effect with no parent selection
+  ---
+  duration_ms: 0.173381
+  type: 'test'
+  ...
+# Subtest: icon-only repairs old generic icons even without a new parent image
+ok 65 - icon-only repairs old generic icons even without a new parent image
+  ---
+  duration_ms: 0.11313
+  type: 'test'
+  ...
+# Subtest: existing manual edit supersedes inherited marker and remains unchanged
+ok 66 - existing manual edit supersedes inherited marker and remains unchanged
+  ---
+  duration_ms: 0.307743
+  type: 'test'
+  ...
+# Subtest: full update preserves old custom art by exact ID or unique name
+ok 67 - full update preserves old custom art by exact ID or unique name
+  ---
+  duration_ms: 0.597168
+  type: 'test'
+  ...
+# Subtest: full update explicit override can replace an old custom image
+ok 68 - full update explicit override can replace an old custom image
+  ---
+  duration_ms: 0.191718
+  type: 'test'
+  ...
+# Subtest: full update does not reuse a prior icon for a second effect when ID already matched
+ok 69 - full update does not reuse a prior icon for a second effect when ID already matched
+  ---
+  duration_ms: 0.148182
+  type: 'test'
+  ...
+# Subtest: skipped existing items get no effect changes
+ok 70 - skipped existing items get no effect changes
+  ---
+  duration_ms: 0.13298
+  type: 'test'
+  ...
+# Subtest: legacy icon normalized to native img without touching mechanics
+ok 71 - legacy icon normalized to native img without touching mechanics
+  ---
+  duration_ms: 0.37898
+  type: 'test'
+  ...
+# Subtest: declared original policy can retain intentional generic artwork
+ok 72 - declared original policy can retain intentional generic artwork
+  ---
+  duration_ms: 0.084627
+  type: 'test'
+  ...
+# Subtest: ring fixture retains timer-free mechanics and inherits two icons
+ok 73 - ring fixture retains timer-free mechanics and inherits two icons
+  ---
+  duration_ms: 1.37157
+  type: 'test'
+  ...
+# Subtest: updateExisting icon-only writes embedded icon patch, not system or full effect
+ok 74 - updateExisting icon-only writes embedded icon patch, not system or full effect
+  ---
+  duration_ms: 0.374002
+  type: 'test'
+  ...
+# Subtest: updateExisting rejects stale effect ID before any writes
+ok 75 - updateExisting rejects stale effect ID before any writes
+  ---
+  duration_ms: 0.390607
+  type: 'test'
+  ...
+# Subtest: commit never mutates protected legacy icon properties or frozen effect data
+ok 76 - commit never mutates protected legacy icon properties or frozen effect data
+  ---
+  duration_ms: 0.237787
+  type: 'test'
+  ...
+# Subtest: legacy JSON has no links
+ok 77 - legacy JSON has no links
+  ---
+  duration_ms: 2.151982
+  type: 'test'
+  ...
+# Subtest: Golden Ledger has four links and retains metadata
+ok 78 - Golden Ledger has four links and retains metadata
+  ---
+  duration_ms: 2.207266
+  type: 'test'
+  ...
+# Subtest: links and verifies array advancements; repeat safe
+ok 79 - links and verifies array advancements; repeat safe
+  ---
+  duration_ms: 2.717221
+  type: 'test'
+  ...
+# Subtest: links and verifies object advancements; repeat safe
+ok 80 - links and verifies object advancements; repeat safe
+  ---
+  duration_ms: 1.964281
+  type: 'test'
+  ...
+# Subtest: rejects missing ref
+ok 81 - rejects missing ref
+  ---
+  duration_ms: 0.574774
+  type: 'test'
+  ...
+# Subtest: rejects duplicate ref
+ok 82 - rejects duplicate ref
+  ---
+  duration_ms: 0.185508
+  type: 'test'
+  ...
+# Subtest: rejects self ref
+ok 83 - rejects self ref
+  ---
+  duration_ms: 0.289816
+  type: 'test'
+  ...
+# Subtest: rejects bad advancement
+ok 84 - rejects bad advancement
+  ---
+  duration_ms: 0.217677
+  type: 'test'
+  ...
+# Subtest: missing created document prevents updates
+ok 85 - missing created document prevents updates
+  ---
+  duration_ms: 0.999021
+  type: 'test'
+  ...
+# Subtest: conflicting existing grant is not overwritten
+ok 86 - conflicting existing grant is not overwritten
+  ---
+  duration_ms: 0.935996
+  type: 'test'
+  ...
+# Subtest: icon-only mode never writes already linked existing parent
+ok 87 - icon-only mode never writes already linked existing parent
+  ---
+  duration_ms: 0.810337
+  type: 'test'
+  ...
+# Subtest: icon-only mode refuses to modify an existing empty grant
+ok 88 - icon-only mode refuses to modify an existing empty grant
+  ---
+  duration_ms: 0.61245
+  type: 'test'
+  ...
+# Subtest: world import uses four different selected icons
+ok 89 - world import uses four different selected icons
+  ---
+  duration_ms: 6.545242
+  type: 'test'
+  ...
+# Subtest: actor import supports independent choices and reset
+ok 90 - actor import supports independent choices and reset
+  ---
+  duration_ms: 2.163149
+  type: 'test'
+  ...
+# Subtest: cancelling preview prevents any item creation
+ok 91 - cancelling preview prevents any item creation
+  ---
+  duration_ms: 1.161605
+  type: 'test'
+  ...
+# Subtest: existing items remain skipped, not overwritten by chosen image
+ok 92 - existing items remain skipped, not overwritten by chosen image
+  ---
+  duration_ms: 1.219232
+  type: 'test'
+  ...
+# Subtest: icon-only mode updates matched document and leaves new items importable
+ok 93 - icon-only mode updates matched document and leaves new items importable
+  ---
+  duration_ms: 1.285481
+  type: 'test'
+  ...
+# Subtest: icon-only mode without selection keeps current icon
+ok 94 - icon-only mode without selection keeps current icon
+  ---
+  duration_ms: 1.305871
+  type: 'test'
+  ...
+# Subtest: custom world folder is used for creations and duplicate checks
+ok 95 - custom world folder is used for creations and duplicate checks
+  ---
+  duration_ms: 8.98711
+  type: 'test'
+  ...
+# Subtest: dialog reads all preferred packs and saves settings only after confirmation
+ok 96 - dialog reads all preferred packs and saves settings only after confirmation
+  ---
+  duration_ms: 2.108507
+  type: 'test'
+  ...
+# Subtest: icon update stays in explicitly selected folder and preserves same-named item elsewhere
+ok 97 - icon update stays in explicitly selected folder and preserves same-named item elsewhere
+  ---
+  duration_ms: 2.48309
+  type: 'test'
+  ...
+# Subtest: four independent rows retain distinct image paths, including Forge URLs
+ok 98 - four independent rows retain distinct image paths, including Forge URLs
+  ---
+  duration_ms: 2.261848
+  type: 'test'
+  ...
+# Subtest: unchanged icons and original JSON image are preserved
+ok 99 - unchanged icons and original JSON image are preserved
+  ---
+  duration_ms: 1.534545
+  type: 'test'
+  ...
+# Subtest: reset restores original icon, not another item icon
+ok 100 - reset restores original icon, not another item icon
+  ---
+  duration_ms: 0.526711
+  type: 'test'
+  ...
+# Subtest: cancellation leaves parsed item data untouched
+ok 101 - cancellation leaves parsed item data untouched
+  ---
+  duration_ms: 1.475236
+  type: 'test'
+  ...
+# Subtest: invalid rows and empty or nonstring paths cannot be selected
+ok 102 - invalid rows and empty or nonstring paths cannot be selected
+  ---
+  duration_ms: 0.32583
+  type: 'test'
+  ...
+# Subtest: commit modifies only img and retains all activities, effects and flags
+ok 103 - commit modifies only img and retains all activities, effects and flags
+  ---
+  duration_ms: 0.443056
+  type: 'test'
+  ...
+# Subtest: all 100 supported import rows can select independent icons
+ok 104 - all 100 supported import rows can select independent icons
+  ---
+  duration_ms: 0.652059
+  type: 'test'
+  ...
+# Subtest: old selection and multiple saved selections render as checked boxes
+ok 105 - old selection and multiple saved selections render as checked boxes
+  ---
+  duration_ms: 0.837518
+  type: 'test'
+  ...
+# Subtest: pack names and values are escaped
+ok 106 - pack names and values are escaped
+  ---
+  duration_ms: 0.188874
+  type: 'test'
+  ...
+# Subtest: filter preserves hidden selections and allows independent additional selection
+ok 107 - filter preserves hidden selections and allows independent additional selection
+  ---
+  duration_ms: 0.994353
+  type: 'test'
+  ...
+# Subtest: clear removes all selections even if filtered out
+ok 108 - clear removes all selections even if filtered out
+  ---
+  duration_ms: 0.245218
+  type: 'test'
+  ...
+# Subtest: search Enter does not submit form
+ok 109 - search Enter does not submit form
+  ---
+  duration_ms: 0.330256
+  type: 'test'
+  ...
+# [Coast Forge] Precise Aura Rendering: unsupported rendering state; original visualization retained Error: mock
+#     at environment.game.settings.get (file:///tmp/cfi24/tests/precise-aura-rendering.test.mjs:38:129)
+#     at Object.wrapped (file:///tmp/cfi24/scripts/precise-aura-rendering.mjs:81:30)
+#     at TestContext.<anonymous> (file:///tmp/cfi24/tests/precise-aura-rendering.test.mjs:38:291)
+#     at Test.runInAsyncScope (node:async_hooks:214:14)
+#     at Test.run (node:internal/test_runner/test:1047:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+#     at Test.postRun (node:internal/test_runner/test:1173:19)
+#     at Test.run (node:internal/test_runner/test:1101:12)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: 60 feet on 100px/5ft square grid is exactly 1200px, not 1250
+ok 110 - 60 feet on 100px/5ft square grid is exactly 1200px, not 1250
+  ---
+  duration_ms: 1.642647
+  type: 'test'
+  ...
+# Subtest: 2x2 source extends by occupied cell center, not token external radius
+ok 111 - 2x2 source extends by occupied cell center, not token external radius
+  ---
+  duration_ms: 1.355756
+  type: 'test'
+  ...
+# Subtest: all sampled 2x2 vertices lie on union boundary
+ok 112 - all sampled 2x2 vertices lie on union boundary
+  ---
+  duration_ms: 1.329948
+  type: 'test'
+  ...
+# Subtest: 3x3 footprint with 10ft radius is supported
+ok 113 - 3x3 footprint with 10ft radius is supported
+  ---
+  duration_ms: 1.250228
+  type: 'test'
+  ...
+# Subtest: small radius relative to large footprint returns fallback
+ok 114 - small radius relative to large footprint returns fallback
+  ---
+  duration_ms: 0.154412
+  type: 'test'
+  ...
+# Subtest: invalid/zero radius returns fallback
+ok 115 - invalid/zero radius returns fallback
+  ---
+  duration_ms: 0.301182
+  type: 'test'
+  ...
+# Subtest: invalid positions and oversized footprint return fallback
+ok 116 - invalid positions and oversized footprint return fallback
+  ---
+  duration_ms: 0.13944
+  type: 'test'
+  ...
+# Subtest: correct boundary replaces only exact square circle
+ok 117 - correct boundary replaces only exact square circle
+  ---
+  duration_ms: 0.303647
+  type: 'test'
+  ...
+# Subtest: non-exact or non-circular settings retain original
+ok 118 - non-exact or non-circular settings retain original
+  ---
+  duration_ms: 0.305069
+  type: 'test'
+  ...
+# Subtest: gridless and hex retain original
+ok 119 - gridless and hex retain original
+  ---
+  duration_ms: 0.45917
+  type: 'test'
+  ...
+# Subtest: unexpected vendor boundary or missing API retains original
+ok 120 - unexpected vendor boundary or missing API retains original
+  ---
+  duration_ms: 0.173651
+  type: 'test'
+  ...
+# Subtest: visual position follows animation
+ok 121 - visual position follows animation
+  ---
+  duration_ms: 0.622655
+  type: 'test'
+  ...
+# Subtest: wrapper preserves collision entries, radius and source; no input mutation
+ok 122 - wrapper preserves collision entries, radius and source; no input mutation
+  ---
+  duration_ms: 0.222985
+  type: 'test'
+  ...
+# Subtest: disabled setting returns original object and wrapper is idempotent
+ok 123 - disabled setting returns original object and wrapper is idempotent
+  ---
+  duration_ms: 0.170536
+  type: 'test'
+  ...
+# Subtest: missing method does not patch
+ok 124 - missing method does not patch
+  ---
+  duration_ms: 0.073491
+  type: 'test'
+  ...
+# Subtest: native rendering exceptions still propagate
+ok 125 - native rendering exceptions still propagate
+  ---
+  duration_ms: 0.351939
+  type: 'test'
+  ...
+# Subtest: patch error falls back to original
+ok 126 - patch error falls back to original
+  ---
+  duration_ms: 1.270979
+  type: 'test'
+  ...
+# Subtest: copy compendium effect, preserve mechanics and flags, use feature image, link to activity and journal
+ok 127 - copy compendium effect, preserve mechanics and flags, use feature image, link to activity and journal
+  ---
+  duration_ms: 6.691191
+  type: 'test'
+  ...
+# Subtest: custom effect artwork wins over feature image
+ok 128 - custom effect artwork wins over feature image
+  ---
+  duration_ms: 0.661403
+  type: 'test'
+  ...
+# Subtest: explicit journal placeholder requires source; no plain text fallback
+ok 129 - explicit journal placeholder requires source; no plain text fallback
+  ---
+  duration_ms: 0.765019
+  type: 'test'
+  ...
+# Subtest: reject missing
+ok 130 - reject missing
+  ---
+  duration_ms: 0.535835
+  type: 'test'
+  ...
+# Subtest: reject ambiguous
+ok 131 - reject ambiguous
+  ---
+  duration_ms: 0.26593
+  type: 'test'
+  ...
+# Subtest: reject unconfigured
+ok 132 - reject unconfigured
+  ---
+  duration_ms: 0.307532
+  type: 'test'
+  ...
+# Subtest: reject wrong type
+ok 133 - reject wrong type
+  ---
+  duration_ms: 0.350517
+  type: 'test'
+  ...
+# Subtest: reject no embedded effect
+ok 134 - reject no embedded effect
+  ---
+  duration_ms: 0.230887
+  type: 'test'
+  ...
+# Subtest: reject multiple embedded effects
+ok 135 - reject multiple embedded effects
+  ---
+  duration_ms: 0.709506
+  type: 'test'
+  ...
+# Subtest: explicit effect name and onSave flag
+ok 136 - explicit effect name and onSave flag
+  ---
+  duration_ms: 0.901995
+  type: 'test'
+  ...
+# Subtest: missing activity fails
+ok 137 - missing activity fails
+  ---
+  duration_ms: 0.370126
+  type: 'test'
+  ...
+# Subtest: external item grant resolves actual compendium UUID
+ok 138 - external item grant resolves actual compendium UUID
+  ---
+  duration_ms: 0.629245
+  type: 'test'
+  ...
+# Subtest: legacy items untouched
+ok 139 - legacy items untouched
+  ---
+  duration_ms: 0.232199
+  type: 'test'
+  ...
+# Subtest: dropdown offers journal packs and individual world journal entries, not items
+ok 140 - dropdown offers journal packs and individual world journal entries, not items
+  ---
+  duration_ms: 7.53623
+  type: 'test'
+  ...
+# Subtest: world journal page resolves to its UUID
+ok 141 - world journal page resolves to its UUID
+  ---
+  duration_ms: 0.921083
+  type: 'test'
+  ...
+# Subtest: world journal entry resolves to its UUID
+ok 142 - world journal entry resolves to its UUID
+  ---
+  duration_ms: 0.220461
+  type: 'test'
+  ...
+# Subtest: journal compendium page is resolvable
+ok 143 - journal compendium page is resolvable
+  ---
+  duration_ms: 1.772222
+  type: 'test'
+  ...
+# Subtest: duplicate matching journal names rejected, including pages
+ok 144 - duplicate matching journal names rejected, including pages
+  ---
+  duration_ms: 0.248253
+  type: 'test'
+  ...
+# Subtest: description only journal link does not copy active effect
+ok 145 - description only journal link does not copy active effect
+  ---
+  duration_ms: 0.250546
+  type: 'test'
+  ...
+# Subtest: effect only still works without journal selection
+ok 146 - effect only still works without journal selection
+  ---
+  duration_ms: 0.304728
+  type: 'test'
+  ...
+# Subtest: missing selected world journal rejected
+ok 147 - missing selected world journal rejected
+  ---
+  duration_ms: 0.2198
+  type: 'test'
+  ...
+# Subtest: exact entry takes precedence over its own identically named page
+ok 148 - exact entry takes precedence over its own identically named page
+  ---
+  duration_ms: 0.107221
+  type: 'test'
+  ...
+# Subtest: journal pack read once for repeated condition links in one import
+ok 149 - journal pack read once for repeated condition links in one import
+  ---
+  duration_ms: 0.243636
+  type: 'test'
+  ...
+# Coast Forge | Error: Missing: not found in available Item compendiums.
+#     at file:///tmp/cfi24/scripts/references.mjs:72:34
+#     at async generateScrolls (file:///tmp/cfi24/scripts/scrolls.mjs:157:15)
+#     at async openImporter (file:///tmp/cfi24/scripts/main.mjs:365:25)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/scroll-import-workflow.test.mjs:21:112)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: scroll-only JSON flows through actual importer preview and creation
+ok 150 - scroll-only JSON flows through actual importer preview and creation
+  ---
+  duration_ms: 8.032887
+  type: 'test'
+  ...
+# Subtest: cancelled scroll preview never creates items
+ok 151 - cancelled scroll preview never creates items
+  ---
+  duration_ms: 0.879782
+  type: 'test'
+  ...
+# Subtest: missing spell never creates items or invokes native converter
+ok 152 - missing spell never creates items or invokes native converter
+  ---
+  duration_ms: 1.678612
+  type: 'test'
+  ...
+# Subtest: official scaling selected in dialog reaches linked activity
+ok 153 - official scaling selected in dialog reaches linked activity
+  ---
+  duration_ms: 1.800445
+  type: 'test'
+  ...
+# Subtest: scroll-only and mixed imports parse without changing schema version
+ok 154 - scroll-only and mixed imports parse without changing schema version
+  ---
+  duration_ms: 1.992843
+  type: 'test'
+  ...
+# Subtest: levels default to base, all expands 1–9, cantrips stay at 0
+ok 155 - levels default to base, all expands 1–9, cantrips stay at 0
+  ---
+  duration_ms: 1.791361
+  type: 'test'
+  ...
+# Subtest: reject invalid, duplicate, below-base and cantrip upcast levels
+ok 156 - reject invalid, duplicate, below-base and cantrip upcast levels
+  ---
+  duration_ms: 0.443496
+  type: 'test'
+  ...
+# Subtest: fixed challenge table uses scroll level not original spell level
+ok 157 - fixed challenge table uses scroll level not original spell level
+  ---
+  duration_ms: 0.351528
+  type: 'test'
+  ...
+# Subtest: generates nine independent native requests with fixed levels and no dialogs
+ok 158 - generates nine independent native requests with fixed levels and no dialogs
+  ---
+  duration_ms: 4.011376
+  type: 'test'
+  ...
+# Subtest: copies source data without mutation, strips timers and macro hooks
+ok 159 - copies source data without mutation, strips timers and macro hooks
+  ---
+  duration_ms: 0.807733
+  type: 'test'
+  ...
+# Subtest: fixed save DC, preserves effect links, substitutes item.level in formulas
+ok 160 - fixed save DC, preserves effect links, substitutes item.level in formulas
+  ---
+  duration_ms: 1.006171
+  type: 'test'
+  ...
+# Subtest: multi-pack search and ambiguity handling use same resolver
+ok 161 - multi-pack search and ambiguity handling use same resolver
+  ---
+  duration_ms: 1.308306
+  type: 'test'
+  ...
+# Subtest: missing source and expansion limit stop before conversion
+ok 162 - missing source and expansion limit stop before conversion
+  ---
+  duration_ms: 0.803667
+  type: 'test'
+  ...
+# Subtest: duplicate variant names stop before conversion
+ok 163 - duplicate variant names stop before conversion
+  ---
+  duration_ms: 0.606972
+  type: 'test'
+  ...
+# Subtest: explicit followups have no item consumption; spent scroll retained
+ok 164 - explicit followups have no item consumption; spent scroll retained
+  ---
+  duration_ms: 0.609836
+  type: 'test'
+  ...
+# Subtest: price override and image are explicit; source prices otherwise retained
+ok 165 - price override and image are explicit; source prices otherwise retained
+  ---
+  duration_ms: 0.637347
+  type: 'test'
+  ...
+# Subtest: invalid native output aborts rather than inventing a scroll
+ok 166 - invalid native output aborts rather than inventing a scroll
+  ---
+  duration_ms: 0.387752
+  type: 'test'
+  ...
+# Subtest: all scroll levels lead with the correct English ordinal, including cantrip
+ok 167 - all scroll levels lead with the correct English ordinal, including cantrip
+  ---
+  duration_ms: 0.195354
+  type: 'test'
+  ...
+# Subtest: generated names and description headings use level-first naming
+ok 168 - generated names and description headings use level-first naming
+  ---
+  duration_ms: 1.745191
+  type: 'test'
+  ...
+# Subtest: default Cast scrolls link source UUID, use caster values and consume a single scroll, not a slot
+ok 169 - default Cast scrolls link source UUID, use caster values and consume a single scroll, not a slot
+  ---
+  duration_ms: 2.409199
+  type: 'test'
+  ...
+# Subtest: official Cast mode sets only fixed challenge values for actual scroll level
+ok 170 - official Cast mode sets only fixed challenge values for actual scroll level
+  ---
+  duration_ms: 0.602375
+  type: 'test'
+  ...
+# Subtest: per-request mode overrides dialog default; bad modes rejected
+ok 171 - per-request mode overrides dialog default; bad modes rejected
+  ---
+  duration_ms: 0.482245
+  type: 'test'
+  ...
+# Subtest: Cast cantrip remains level zero; fixed name and level-specific price override retained
+ok 172 - Cast cantrip remains level zero; fixed name and level-specific price override retained
+  ---
+  duration_ms: 0.455564
+  type: 'test'
+  ...
+# Subtest: Cast source duration override is manual, concentration preserved; original source effects untouched
+ok 173 - Cast source duration override is manual, concentration preserved; original source effects untouched
+  ---
+  duration_ms: 0.659731
+  type: 'test'
+  ...
+# Subtest: legacy follow-up requests explicitly retain old behavior; Cast cannot silently pretend to support followups
+ok 174 - legacy follow-up requests explicitly retain old behavior; Cast cannot silently pretend to support followups
+  ---
+  duration_ms: 0.476396
+  type: 'test'
+  ...
+# Subtest: source activities with disabled slot consumption are explicitly warned about
+ok 175 - source activities with disabled slot consumption are explicitly warned about
+  ---
+  duration_ms: 0.272409
+  type: 'test'
+  ...
+# Subtest: all source activities skipping linked consumption are blocked, not imported as free scrolls
+ok 176 - all source activities skipping linked consumption are blocked, not imported as free scrolls
+  ---
+  duration_ms: 0.216405
+  type: 'test'
+  ...
+# Subtest: native race and species alias accepted, other unknown types still rejected
+ok 177 - native race and species alias accepted, other unknown types still rejected
+  ---
+  duration_ms: 1.516017
+  type: 'test'
+  ...
+# Subtest: Veyraki fixture builds one species and six correctly classified feats
+ok 178 - Veyraki fixture builds one species and six correctly classified feats
+  ---
+  duration_ms: 1.052862
+  type: 'test'
+  ...
+# Subtest: native level zero size and skill choice retained, no invented ability scores
+ok 179 - native level zero size and skill choice retained, no invented ability scores
+  ---
+  duration_ms: 0.842886
+  type: 'test'
+  ...
+# Subtest: six local Species grants linked with array advancement data
+ok 180 - six local Species grants linked with array advancement data
+  ---
+  duration_ms: 2.079444
+  type: 'test'
+  ...
+# Subtest: six local Species grants linked with object advancement data
+ok 181 - six local Species grants linked with object advancement data
+  ---
+  duration_ms: 0.72559
+  type: 'test'
+  ...
+# Subtest: two independent long rest resources; self temp HP and ten-minute utility
+ok 182 - two independent long rest resources; self temp HP and ten-minute utility
+  ---
+  duration_ms: 0.487433
+  type: 'test'
+  ...
+# Subtest: external native race lookup supported
+ok 183 - external native race lookup supported
+  ---
+  duration_ms: 0.54555
+  type: 'test'
+  ...
+# Subtest: skip never writes
+ok 184 - skip never writes
+  ---
+  duration_ms: 2.423821
+  type: 'test'
+  ...
+# Subtest: icons-only changes only selected icon
+ok 185 - icons-only changes only selected icon
+  ---
+  duration_ms: 0.364287
+  type: 'test'
+  ...
+# Subtest: icons-only without selection never writes
+ok 186 - icons-only without selection never writes
+  ---
+  duration_ms: 0.228974
+  type: 'test'
+  ...
+# Subtest: full update replaces system and effects, preserves UUID, folder, flags and original image
+ok 187 - full update replaces system and effects, preserves UUID, folder, flags and original image
+  ---
+  duration_ms: 0.453101
+  type: 'test'
+  ...
+# Subtest: full update can apply new selected image and remove obsolete effects
+ok 188 - full update can apply new selected image and remove obsolete effects
+  ---
+  duration_ms: 0.216956
+  type: 'test'
+  ...
+# Subtest: same effect ID updates embedded doc
+ok 189 - same effect ID updates embedded doc
+  ---
+  duration_ms: 0.320471
+  type: 'test'
+  ...
+# Subtest: actor full update blocked before writes
+ok 190 - actor full update blocked before writes
+  ---
+  duration_ms: 0.342705
+  type: 'test'
+  ...
+# Subtest: invalid embedded IDs rejected before writes
+ok 191 - invalid embedded IDs rejected before writes
+  ---
+  duration_ms: 0.357777
+  type: 'test'
+  ...
+# Subtest: match only same name and type
+ok 192 - match only same name and type
+  ---
+  duration_ms: 0.395464
+  type: 'test'
+  ...
+# Subtest: generated scrolls match their legacy name without matching other levels or ordinary items
+ok 193 - generated scrolls match their legacy name without matching other levels or ordinary items
+  ---
+  duration_ms: 0.449946
+  type: 'test'
+  ...
+# Subtest: full update switches a copied scroll to Cast and preserves its document and chosen icon
+ok 194 - full update switches a copied scroll to Cast and preserves its document and chosen icon
+  ---
+  duration_ms: 0.435174
+  type: 'test'
+  ...
+# Subtest: old pack setting migrates and multiple selections deduplicate
+ok 195 - old pack setting migrates and multiple selections deduplicate
+  ---
+  duration_ms: 1.522597
+  type: 'test'
+  ...
+# Subtest: two preferred packs can supply different spells and straight/curly apostrophe
+ok 196 - two preferred packs can supply different spells and straight/curly apostrophe
+  ---
+  duration_ms: 0.792721
+  type: 'test'
+  ...
+# Subtest: automatic fallback when selected pack misses a spell
+ok 197 - automatic fallback when selected pack misses a spell
+  ---
+  duration_ms: 1.008545
+  type: 'test'
+  ...
+# Subtest: automatic search without selection filters spell vs feat
+ok 198 - automatic search without selection filters spell vs feat
+  ---
+  duration_ms: 0.408243
+  type: 'test'
+  ...
+# Subtest: preferred matching pack wins over unselected duplicate
+ok 199 - preferred matching pack wins over unselected duplicate
+  ---
+  duration_ms: 0.169164
+  type: 'test'
+  ...
+# Subtest: ambiguous selected and automatic matches fail with pack IDs
+ok 200 - ambiguous selected and automatic matches fail with pack IDs
+  ---
+  duration_ms: 0.680342
+  type: 'test'
+  ...
+# Subtest: explicit pack is strict, no fallback
+ok 201 - explicit pack is strict, no fallback
+  ---
+  duration_ms: 0.264407
+  type: 'test'
+  ...
+# Subtest: missing, invalid pack and invalid item type fail
+ok 202 - missing, invalid pack and invalid item type fail
+  ---
+  duration_ms: 0.247652
+  type: 'test'
+  ...
+# Subtest: pack index read once across references
+ok 203 - pack index read once across references
+  ---
+  duration_ms: 0.375114
+  type: 'test'
+  ...
+# Subtest: description link uses exact same UUID as explicitly pinned grant even when preferred source differs
+ok 204 - description link uses exact same UUID as explicitly pinned grant even when preferred source differs
+  ---
+  duration_ms: 1.369977
+  type: 'test'
+  ...
+# Subtest: plain mentions and native links unchanged; description-only item references supported
+ok 205 - plain mentions and native links unchanged; description-only item references supported
+  ---
+  duration_ms: 0.630548
+  type: 'test'
+  ...
+# Subtest: unresolved explicit description link blocks import
+ok 206 - unresolved explicit description link blocks import
+  ---
+  duration_ms: 0.185508
+  type: 'test'
+  ...
+# Subtest: item folder choices include nested path but not actor folders
+ok 207 - item folder choices include nested path but not actor folders
+  ---
+  duration_ms: 6.804411
+  type: 'test'
+  ...
+# Subtest: selected folder resolves exactly, invalid/deleted folder is rejected
+ok 208 - selected folder resolves exactly, invalid/deleted folder is rejected
+  ---
+  duration_ms: 0.325639
+  type: 'test'
+  ...
+# Subtest: complete Creator subclass resolves mixed spell and feature grants, preserves levels and descriptions
+ok 209 - complete Creator subclass resolves mixed spell and feature grants, preserves levels and descriptions
+  ---
+  duration_ms: 3.917254
+  type: 'test'
+  ...
+# Subtest: manifest includes original entrypoint and additive patch
+ok 210 - manifest includes original entrypoint and additive patch
+  ---
+  duration_ms: 1.494355
+  type: 'test'
+  ...
+# Subtest: existing example parses: 29-legendary-cantrips-TEST.json
+ok 211 - existing example parses: 29-legendary-cantrips-TEST.json
+  ---
+  duration_ms: 0.734503
+  type: 'test'
+  ...
+# Subtest: existing example parses: 30-the-golden-ledger-auto.json
+ok 212 - existing example parses: 30-the-golden-ledger-auto.json
+  ---
+  duration_ms: 0.363786
+  type: 'test'
+  ...
+# Subtest: existing example parses: 30-the-golden-ledger-v2.json
+ok 213 - existing example parses: 30-the-golden-ledger-v2.json
+  ---
+  duration_ms: 0.330547
+  type: 'test'
+  ...
+# Subtest: existing example parses: 33-drenching-slam-compendium-TEST.json
+ok 214 - existing example parses: 33-drenching-slam-compendium-TEST.json
+  ---
+  duration_ms: 0.294052
+  type: 'test'
+  ...
+# Subtest: existing example parses: 35-creators-sorcery-v2-TEST.json
+ok 215 - existing example parses: 35-creators-sorcery-v2-TEST.json
+  ---
+  duration_ms: 1.144309
+  type: 'test'
+  ...
+# Subtest: existing example parses: 36-ring-of-sun-v2.json
+ok 216 - existing example parses: 36-ring-of-sun-v2.json
+  ---
+  duration_ms: 0.22689
+  type: 'test'
+  ...
+# Subtest: existing example parses: 54-spell-scrolls-TEST.json
+ok 217 - existing example parses: 54-spell-scrolls-TEST.json
+  ---
+  duration_ms: 0.195193
+  type: 'test'
+  ...
+# Subtest: existing example parses: 64-linked-scrolls-TEST.json
+ok 218 - existing example parses: 64-linked-scrolls-TEST.json
+  ---
+  duration_ms: 0.31952
+  type: 'test'
+  ...
+# Subtest: existing example parses: 65-veyraki-species.json
+ok 219 - existing example parses: 65-veyraki-species.json
+  ---
+  duration_ms: 0.461934
+  type: 'test'
+  ...
+# Subtest: existing example parses: 71-tactician-summons-TEST.json
+ok 220 - existing example parses: 71-tactician-summons-TEST.json
+  ---
+  duration_ms: 0.7461
+  type: 'test'
+  ...
+# Subtest: existing example parses: 72-tactician-advanced-summons-TEST.json
+ok 221 - existing example parses: 72-tactician-advanced-summons-TEST.json
+  ---
+  duration_ms: 1.386493
+  type: 'test'
+  ...
+# Subtest: existing example parses: 73-aura-effects-TEST.json
+ok 222 - existing example parses: 73-aura-effects-TEST.json
+  ---
+  duration_ms: 0.756056
+  type: 'test'
+  ...
+# Subtest: patch registers independent opt-in world setting; disabled startup does not load vendor
+ok 223 - patch registers independent opt-in world setting; disabled startup does not load vendor
+  ---
+  duration_ms: 11.163119
+  type: 'test'
+  ...
+1..223
+# tests 223
+# suites 0
+# pass 223
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 585.670595
+
+=== CANDIDATE ===
+TAP version 13
+# Coast Forge | Error: Living Strategy — TEST (Artist 3–5): unresolved or conflicting summon actorRef 'missing'.
+#     at file:///tmp/cfi24/scripts/actors.mjs:50:95
+#     at Array.map (<anonymous>)
+#     at resolveSummonRefs (file:///tmp/cfi24/scripts/actors.mjs:38:22)
+#     at openImporter (file:///tmp/cfi24/scripts/main.mjs:381:22)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/actor-import-workflow.test.mjs:20:150)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Coast Forge | Error: Aura-Import benötigt das aktive Modul Aura Effects 1.5.2 (Foundry v13). Normale Imports sind weiterhin möglich.
+#     at checkAuraDependency (file:///tmp/cfi24/scripts/auras.mjs:54:47)
+#     at openImporter (file:///tmp/cfi24/scripts/main.mjs:388:29)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/actor-import-workflow.test.mjs:22:167)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Coast Forge | Error: Aura preflight failed: Coast Forge — Golden Guard (AURA TEST): Aura Golden Guard (TEST): custom effect type was lost.; Coast Forge — Crimson Dread (AURA TEST): Aura Crimson Dread (TEST): custom effect type was lost.; Coast Forge — Violet Field (AURA TEST): Aura Violet Field (TEST): custom effect type was lost.; Coast Forge — Blue Ward (ACTIVITY TEST): Aura Blue Ward (TEST): custom effect type was lost.
+#     at openImporter (file:///tmp/cfi24/scripts/main.mjs:393:71)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/actor-import-workflow.test.mjs:24:402)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: actual importer creates NPCs first and then one world feature with real actor UUIDs
+ok 1 - actual importer creates NPCs first and then one world feature with real actor UUIDs
+  ---
+  duration_ms: 20.065353
+  type: 'test'
+  ...
+# Subtest: cancelled second preview writes neither actors nor items
+ok 2 - cancelled second preview writes neither actors nor items
+  ---
+  duration_ms: 5.442481
+  type: 'test'
+  ...
+# Subtest: actor-only actual import skips item preview and world Item creation
+ok 3 - actor-only actual import skips item preview and world Item creation
+  ---
+  duration_ms: 4.377457
+  type: 'test'
+  ...
+# Subtest: reimport reuses actors and skips correctly linked Item
+ok 4 - reimport reuses actors and skips correctly linked Item
+  ---
+  duration_ms: 7.603103
+  type: 'test'
+  ...
+# Subtest: bad local reference blocks both previews and all writes
+ok 5 - bad local reference blocks both previews and all writes
+  ---
+  duration_ms: 1.916559
+  type: 'test'
+  ...
+# Subtest: aura import blocks before preview and writes when dependency missing; ordinary import still works
+ok 6 - aura import blocks before preview and writes when dependency missing; ordinary import still works
+  ---
+  duration_ms: 6.342606
+  type: 'test'
+  ...
+# Subtest: actual aura import pipeline stores four native typed effects and previews configuration
+ok 7 - actual aura import pipeline stores four native typed effects and previews configuration
+  ---
+  duration_ms: 3.895408
+  type: 'test'
+  ...
+# Subtest: invalid aura model conversion blocks the complete import before any writes
+ok 8 - invalid aura model conversion blocks the complete import before any writes
+  ---
+  duration_ms: 1.911712
+  type: 'test'
+  ...
+# Subtest: actor-only imports are accepted; old item-only schema unchanged
+ok 9 - actor-only imports are accepted; old item-only schema unchanged
+  ---
+  duration_ms: 4.864744
+  type: 'test'
+  ...
+# Subtest: malformed actors and duplicate refs/names rejected
+ok 10 - malformed actors and duplicate refs/names rejected
+  ---
+  duration_ms: 6.369396
+  type: 'test'
+  ...
+# Subtest: builds native NPCs, embedded activities, immunities and unlinked tokens
+ok 11 - builds native NPCs, embedded activities, immunities and unlinked tokens
+  ---
+  duration_ms: 4.165479
+  type: 'test'
+  ...
+# Subtest: three separate activities and multi-profile chooser resolve all six UUID links, preserving settings
+ok 12 - three separate activities and multi-profile chooser resolve all six UUID links, preserving settings
+  ---
+  duration_ms: 2.129948
+  type: 'test'
+  ...
+# Subtest: missing, conflicting and non-summon refs fail before creation
+ok 13 - missing, conflicting and non-summon refs fail before creation
+  ---
+  duration_ms: 2.144739
+  type: 'test'
+  ...
+# Subtest: native external UUID is preserved and embedded summon links resolve
+ok 14 - native external UUID is preserved and embedded summon links resolve
+  ---
+  duration_ms: 1.743548
+  type: 'test'
+  ...
+# Subtest: existing matching Actor is reused; name collision and ID collision rejected
+ok 15 - existing matching Actor is reused; name collision and ID collision rejected
+  ---
+  duration_ms: 0.985869
+  type: 'test'
+  ...
+# Subtest: portrait inherits to token unless explicit token artwork, raw effects normalize
+ok 16 - portrait inherits to token unless explicit token artwork, raw effects normalize
+  ---
+  duration_ms: 1.451314
+  type: 'test'
+  ...
+# Subtest: actor folder destination rejects item folder
+ok 17 - actor folder destination rejects item folder
+  ---
+  duration_ms: 0.486014
+  type: 'test'
+  ...
+# Subtest: creation checks exact UUID, preserves selected portrait, refuses stale target
+ok 18 - creation checks exact UUID, preserves selected portrait, refuses stale target
+  ---
+  duration_ms: 1.933994
+  type: 'test'
+  ...
+# Subtest: actor create UUID mismatch stops subsequent actors
+ok 19 - actor create UUID mismatch stops subsequent actors
+  ---
+  duration_ms: 1.010865
+  type: 'test'
+  ...
+# Subtest: skipped item with stale summon profiles must be updated
+ok 20 - skipped item with stale summon profiles must be updated
+  ---
+  duration_ms: 8.047979
+  type: 'test'
+  ...
+# Subtest: advanced fixture parses, builds flags and preserves four native activities and resolved UUIDs
+ok 21 - advanced fixture parses, builds flags and preserves four native activities and resolved UUIDs
+  ---
+  duration_ms: 8.222972
+  type: 'test'
+  ...
+# Subtest: invalid config and unsupported resource profiles are rejected before writes
+ok 22 - invalid config and unsupported resource profiles are rejected before writes
+  ---
+  duration_ms: 13.020309
+  type: 'test'
+  ...
+# Subtest: legacy fixture stays native and does not receive managed flag
+ok 23 - legacy fixture stays native and does not receive managed flag
+  ---
+  duration_ms: 1.433849
+  type: 'test'
+  ...
+# Subtest: level boundaries and multiclass caster use class level and actual PB
+ok 24 - level boundaries and multiclass caster use class level and actual PB
+  ---
+  duration_ms: 1.254219
+  type: 'test'
+  ...
+# Subtest: vanguard scaling retains attack and native enchantment, replaces only selected damage type
+ok 25 - vanguard scaling retains attack and native enchantment, replaces only selected damage type
+  ---
+  duration_ms: 6.242587
+  type: 'test'
+  ...
+# Subtest: guardian scales attack, temp HP and DR guidance without removing other activities
+ok 26 - guardian scales attack, temp HP and DR guidance without removing other activities
+  ---
+  duration_ms: 1.53079
+  type: 'test'
+  ...
+# Subtest: artillery normal and area damage scale independently without losing save or template
+ok 27 - artillery normal and area damage scale independently without losing save or template
+  ---
+  duration_ms: 4.730618
+  type: 'test'
+  ...
+# Subtest: snapshot updates AC, HP, speed, all six save modifiers and ownership metadata
+ok 28 - snapshot updates AC, HP, speed, all six save modifiers and ownership metadata
+  ---
+  duration_ms: 1.378399
+  type: 'test'
+  ...
+# Subtest: linked templates, invalid types, missing activities and malformed rules fail closed
+ok 29 - linked templates, invalid types, missing activities and malformed rules fail closed
+  ---
+  duration_ms: 1.254569
+  type: 'test'
+  ...
+# Subtest: active capacity is scoped by owner and group across scenes; dead tokens do not occupy slots
+ok 30 - active capacity is scoped by owner and group across scenes; dead tokens do not occupy slots
+  ---
+  duration_ms: 0.762305
+  type: 'test'
+  ...
+# Subtest: mixed placement uses one resource and creates each selected profile once
+ok 31 - mixed placement uses one resource and creates each selected profile once
+  ---
+  duration_ms: 0.435752
+  type: 'test'
+  ...
+# Subtest: partial placement cancellation rolls back only batch without spending a use
+ok 32 - partial placement cancellation rolls back only batch without spending a use
+  ---
+  duration_ms: 0.278744
+  type: 'test'
+  ...
+# Subtest: capacity rejection never starts placement
+ok 33 - capacity rejection never starts placement
+  ---
+  duration_ms: 0.191658
+  type: 'test'
+  ...
+# Subtest: resource changes during placement and consumption failures roll back tokens
+ok 34 - resource changes during placement and consumption failures roll back tokens
+  ---
+  duration_ms: 0.17223
+  type: 'test'
+  ...
+# Subtest: rollback permission failure explicitly reports manual repair
+ok 35 - rollback permission failure explicitly reports manual repair
+  ---
+  duration_ms: 0.246557
+  type: 'test'
+  ...
+# Subtest: hooks only intercept explicitly managed summons; stale chat placements blocked
+ok 36 - hooks only intercept explicitly managed summons; stale chat placements blocked
+  ---
+  duration_ms: 0.672265
+  type: 'test'
+  ...
+# Subtest: manager coordinates native placement hooks end-to-end in a mocked world
+ok 37 - manager coordinates native placement hooks end-to-end in a mocked world
+  ---
+  duration_ms: 4.061619
+  type: 'test'
+  ...
+# Subtest: all four fixtures compile to custom Aura Effects type with original base type, not flags-only
+ok 38 - all four fixtures compile to custom Aura Effects type with original base type, not flags-only
+  ---
+  duration_ms: 3.270381
+  type: 'test'
+  ...
+# Subtest: allied scaling uses source roll data, self, deterministic strongest formula and no stacking
+ok 39 - allied scaling uses source roll data, self, deterministic strongest formula and no stacking
+  ---
+  duration_ms: 0.917581
+  type: 'test'
+  ...
+# Subtest: enemy debuff never affects self; any target excludes only source in test
+ok 40 - enemy debuff never affects self; any target excludes only source in test
+  ---
+  duration_ms: 0.631125
+  type: 'test'
+  ...
+# Subtest: activity-linked aura preserves effect ID, self target, one item use and LR recovery
+ok 41 - activity-linked aura preserves effect ID, self target, one item use and LR recovery
+  ---
+  duration_ms: 0.320545
+  type: 'test'
+  ...
+# Subtest: colors, opacity, visibility, collision settings and formula passthrough are independently configurable
+ok 42 - colors, opacity, visibility, collision settings and formula passthrough are independently configurable
+  ---
+  duration_ms: 0.602444
+  type: 'test'
+  ...
+# Subtest: invalid configuration and arbitrary scripts/dice fail closed
+ok 43 - invalid configuration and arbitrary scripts/dice fail closed
+  ---
+  duration_ms: 0.399509
+  type: 'test'
+  ...
+# Subtest: shorthand rejects mixed raw fields, duration, turn timers and executable changes
+ok 44 - shorthand rejects mixed raw fields, duration, turn timers and executable changes
+  ---
+  duration_ms: 1.219548
+  type: 'test'
+  ...
+# Subtest: raw typed aura is accepted without timers but scripts and durations are rejected
+ok 45 - raw typed aura is accepted without timers but scripts and durations are rejected
+  ---
+  duration_ms: 0.745551
+  type: 'test'
+  ...
+# Subtest: actor-direct and embedded item effects both compile; dependency detection walks both
+ok 46 - actor-direct and embedded item effects both compile; dependency detection walks both
+  ---
+  duration_ms: 0.897882
+  type: 'test'
+  ...
+# Subtest: normal item imports do not depend on Aura Effects
+ok 47 - normal item imports do not depend on Aura Effects
+  ---
+  duration_ms: 0.39307
+  type: 'test'
+  ...
+# Subtest: dependency must be active, exact supported version and data model registered
+ok 48 - dependency must be active, exact supported version and data model registered
+  ---
+  duration_ms: 1.017495
+  type: 'test'
+  ...
+# Subtest: native model round trip detects lost type, radius, disposition or color
+ok 49 - native model round trip detects lost type, radius, disposition or color
+  ---
+  duration_ms: 0.742727
+  type: 'test'
+  ...
+# Subtest: runtime disabled does not load or register hooks
+ok 50 - runtime disabled does not load or register hooks
+  ---
+  duration_ms: 0.202183
+  type: 'test'
+  ...
+# Subtest: optional runtime loads and exposes manager only when enabled
+ok 51 - optional runtime loads and exposes manager only when enabled
+  ---
+  duration_ms: 0.120114
+  type: 'test'
+  ...
+# Subtest: runtime load and registration errors are isolated and reported
+ok 52 - runtime load and registration errors are isolated and reported
+  ---
+  duration_ms: 0.296079
+  type: 'test'
+  ...
+# Subtest: partial summon hook registration is removed if startup fails
+ok 53 - partial summon hook registration is removed if startup fails
+  ---
+  duration_ms: 10.290821
+  type: 'test'
+  ...
+# Subtest: preview item picker propagates inherited art, effect picker sets independent custom image
+ok 54 - preview item picker propagates inherited art, effect picker sets independent custom image
+  ---
+  duration_ms: 5.711851
+  type: 'test'
+  ...
+# Subtest: preview cancel and stale picker callbacks cause no document writes
+ok 55 - preview cancel and stale picker callbacks cause no document writes
+  ---
+  duration_ms: 1.006849
+  type: 'test'
+  ...
+# Subtest: icon-only repairs existing legacy effects and changes individual effect without replacing rules
+ok 56 - icon-only repairs existing legacy effects and changes individual effect without replacing rules
+  ---
+  duration_ms: 1.867638
+  type: 'test'
+  ...
+# Subtest: Foundry validation may install non-configurable legacy icon accessors on its input
+ok 57 - Foundry validation may install non-configurable legacy icon accessors on its input
+  ---
+  duration_ms: 1.055089
+  type: 'test'
+  ...
+# Subtest: missing and generic icons inherit item image, with mechanics intact
+ok 58 - missing and generic icons inherit item image, with mechanics intact
+  ---
+  duration_ms: 1.851705
+  type: 'test'
+  ...
+# Subtest: native status and explicit non-generic artwork retain original
+ok 59 - native status and explicit non-generic artwork retain original
+  ---
+  duration_ms: 0.257584
+  type: 'test'
+  ...
+# Subtest: compendium original flag protects even generic SVG
+ok 60 - compendium original flag protects even generic SVG
+  ---
+  duration_ms: 0.187162
+  type: 'test'
+  ...
+# Subtest: custom and original override inheritance, reset restores per-effect default
+ok 61 - custom and original override inheritance, reset restores per-effect default
+  ---
+  duration_ms: 1.025136
+  type: 'test'
+  ...
+# Subtest: cancel leaves item data unchanged, invalid paths and rows rejected
+ok 62 - cancel leaves item data unchanged, invalid paths and rows rejected
+  ---
+  duration_ms: 0.287787
+  type: 'test'
+  ...
+# Subtest: icon-only uses actual existing effects, repairs legacy and propagates inherited
+ok 63 - icon-only uses actual existing effects, repairs legacy and propagates inherited
+  ---
+  duration_ms: 0.388834
+  type: 'test'
+  ...
+# Subtest: icon-only can change a single effect with no parent selection
+ok 64 - icon-only can change a single effect with no parent selection
+  ---
+  duration_ms: 0.180231
+  type: 'test'
+  ...
+# Subtest: icon-only repairs old generic icons even without a new parent image
+ok 65 - icon-only repairs old generic icons even without a new parent image
+  ---
+  duration_ms: 0.113875
+  type: 'test'
+  ...
+# Subtest: existing manual edit supersedes inherited marker and remains unchanged
+ok 66 - existing manual edit supersedes inherited marker and remains unchanged
+  ---
+  duration_ms: 0.453137
+  type: 'test'
+  ...
+# Subtest: full update preserves old custom art by exact ID or unique name
+ok 67 - full update preserves old custom art by exact ID or unique name
+  ---
+  duration_ms: 0.522567
+  type: 'test'
+  ...
+# Subtest: full update explicit override can replace an old custom image
+ok 68 - full update explicit override can replace an old custom image
+  ---
+  duration_ms: 0.185088
+  type: 'test'
+  ...
+# Subtest: full update does not reuse a prior icon for a second effect when ID already matched
+ok 69 - full update does not reuse a prior icon for a second effect when ID already matched
+  ---
+  duration_ms: 0.162976
+  type: 'test'
+  ...
+# Subtest: skipped existing items get no effect changes
+ok 70 - skipped existing items get no effect changes
+  ---
+  duration_ms: 0.125201
+  type: 'test'
+  ...
+# Subtest: legacy icon normalized to native img without touching mechanics
+ok 71 - legacy icon normalized to native img without touching mechanics
+  ---
+  duration_ms: 0.361615
+  type: 'test'
+  ...
+# Subtest: declared original policy can retain intentional generic artwork
+ok 72 - declared original policy can retain intentional generic artwork
+  ---
+  duration_ms: 0.085985
+  type: 'test'
+  ...
+# Subtest: ring fixture retains timer-free mechanics and inherits two icons
+ok 73 - ring fixture retains timer-free mechanics and inherits two icons
+  ---
+  duration_ms: 2.511591
+  type: 'test'
+  ...
+# Subtest: updateExisting icon-only writes embedded icon patch, not system or full effect
+ok 74 - updateExisting icon-only writes embedded icon patch, not system or full effect
+  ---
+  duration_ms: 0.498723
+  type: 'test'
+  ...
+# Subtest: updateExisting rejects stale effect ID before any writes
+ok 75 - updateExisting rejects stale effect ID before any writes
+  ---
+  duration_ms: 0.426178
+  type: 'test'
+  ...
+# Subtest: commit never mutates protected legacy icon properties or frozen effect data
+ok 76 - commit never mutates protected legacy icon properties or frozen effect data
+  ---
+  duration_ms: 0.178429
+  type: 'test'
+  ...
+# Subtest: legacy JSON has no links
+ok 77 - legacy JSON has no links
+  ---
+  duration_ms: 2.001492
+  type: 'test'
+  ...
+# Subtest: Golden Ledger has four links and retains metadata
+ok 78 - Golden Ledger has four links and retains metadata
+  ---
+  duration_ms: 1.650834
+  type: 'test'
+  ...
+# Subtest: links and verifies array advancements; repeat safe
+ok 79 - links and verifies array advancements; repeat safe
+  ---
+  duration_ms: 1.539622
+  type: 'test'
+  ...
+# Subtest: links and verifies object advancements; repeat safe
+ok 80 - links and verifies object advancements; repeat safe
+  ---
+  duration_ms: 1.878614
+  type: 'test'
+  ...
+# Subtest: rejects missing ref
+ok 81 - rejects missing ref
+  ---
+  duration_ms: 0.638246
+  type: 'test'
+  ...
+# Subtest: rejects duplicate ref
+ok 82 - rejects duplicate ref
+  ---
+  duration_ms: 0.192599
+  type: 'test'
+  ...
+# Subtest: rejects self ref
+ok 83 - rejects self ref
+  ---
+  duration_ms: 0.225517
+  type: 'test'
+  ...
+# Subtest: rejects bad advancement
+ok 84 - rejects bad advancement
+  ---
+  duration_ms: 0.223684
+  type: 'test'
+  ...
+# Subtest: missing created document prevents updates
+ok 85 - missing created document prevents updates
+  ---
+  duration_ms: 0.86204
+  type: 'test'
+  ...
+# Subtest: conflicting existing grant is not overwritten
+ok 86 - conflicting existing grant is not overwritten
+  ---
+  duration_ms: 0.68975
+  type: 'test'
+  ...
+# Subtest: icon-only mode never writes already linked existing parent
+ok 87 - icon-only mode never writes already linked existing parent
+  ---
+  duration_ms: 0.492754
+  type: 'test'
+  ...
+# Subtest: icon-only mode refuses to modify an existing empty grant
+ok 88 - icon-only mode refuses to modify an existing empty grant
+  ---
+  duration_ms: 0.35172
+  type: 'test'
+  ...
+# Subtest: world import uses four different selected icons
+ok 89 - world import uses four different selected icons
+  ---
+  duration_ms: 9.106414
+  type: 'test'
+  ...
+# Subtest: actor import supports independent choices and reset
+ok 90 - actor import supports independent choices and reset
+  ---
+  duration_ms: 3.421631
+  type: 'test'
+  ...
+# Subtest: cancelling preview prevents any item creation
+ok 91 - cancelling preview prevents any item creation
+  ---
+  duration_ms: 1.158189
+  type: 'test'
+  ...
+# Subtest: existing items remain skipped, not overwritten by chosen image
+ok 92 - existing items remain skipped, not overwritten by chosen image
+  ---
+  duration_ms: 1.107776
+  type: 'test'
+  ...
+# Subtest: icon-only mode updates matched document and leaves new items importable
+ok 93 - icon-only mode updates matched document and leaves new items importable
+  ---
+  duration_ms: 1.356036
+  type: 'test'
+  ...
+# Subtest: icon-only mode without selection keeps current icon
+ok 94 - icon-only mode without selection keeps current icon
+  ---
+  duration_ms: 1.62117
+  type: 'test'
+  ...
+# Subtest: custom world folder is used for creations and duplicate checks
+ok 95 - custom world folder is used for creations and duplicate checks
+  ---
+  duration_ms: 7.609663
+  type: 'test'
+  ...
+# Subtest: dialog reads all preferred packs and saves settings only after confirmation
+ok 96 - dialog reads all preferred packs and saves settings only after confirmation
+  ---
+  duration_ms: 1.225927
+  type: 'test'
+  ...
+# Subtest: icon update stays in explicitly selected folder and preserves same-named item elsewhere
+ok 97 - icon update stays in explicitly selected folder and preserves same-named item elsewhere
+  ---
+  duration_ms: 1.292393
+  type: 'test'
+  ...
+# Subtest: four independent rows retain distinct image paths, including Forge URLs
+ok 98 - four independent rows retain distinct image paths, including Forge URLs
+  ---
+  duration_ms: 1.921426
+  type: 'test'
+  ...
+# Subtest: unchanged icons and original JSON image are preserved
+ok 99 - unchanged icons and original JSON image are preserved
+  ---
+  duration_ms: 0.870872
+  type: 'test'
+  ...
+# Subtest: reset restores original icon, not another item icon
+ok 100 - reset restores original icon, not another item icon
+  ---
+  duration_ms: 0.339693
+  type: 'test'
+  ...
+# Subtest: cancellation leaves parsed item data untouched
+ok 101 - cancellation leaves parsed item data untouched
+  ---
+  duration_ms: 1.51755
+  type: 'test'
+  ...
+# Subtest: invalid rows and empty or nonstring paths cannot be selected
+ok 102 - invalid rows and empty or nonstring paths cannot be selected
+  ---
+  duration_ms: 0.281078
+  type: 'test'
+  ...
+# Subtest: commit modifies only img and retains all activities, effects and flags
+ok 103 - commit modifies only img and retains all activities, effects and flags
+  ---
+  duration_ms: 0.430094
+  type: 'test'
+  ...
+# Subtest: all 100 supported import rows can select independent icons
+ok 104 - all 100 supported import rows can select independent icons
+  ---
+  duration_ms: 0.33804
+  type: 'test'
+  ...
+# [Coast Forge] Independent Aura Distance enabled; live distance probe passed.
+# [Coast Forge] Independent Aura Distance: requires Foundry v13 and active Aura Effects 1.5.2; original behavior retained 
+# [Coast Forge] Independent Aura Distance: startup probe/installation failed; both patches disabled Error: vendor caller/2D probe failed
+#     at probeDistance (file:///tmp/cfi24/scripts/independent-aura-distance.mjs:192:73)
+#     at activateIndependentAura (file:///tmp/cfi24/scripts/independent-aura-distance.mjs:218:5)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/independent-aura-distance.test.mjs:79:172)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: screenshot: 11x6 cells = 62.65 Euclidean, not 67.43 octile, and outside 60
+ok 105 - screenshot: 11x6 cells = 62.65 Euclidean, not 67.43 octile, and outside 60
+  ---
+  duration_ms: 2.02751
+  type: 'test'
+  ...
+# Subtest: critical counterexample: 10x6 cells is inside round 60 but outside Exact grid
+ok 106 - critical counterexample: 10x6 cells is inside round 60 but outside Exact grid
+  ---
+  duration_ms: 0.134245
+  type: 'test'
+  ...
+# Subtest: 60 ft exact boundary is inclusive in every cardinal direction
+ok 107 - 60 ft exact boundary is inclusive in every cardinal direction
+  ---
+  duration_ms: 0.191197
+  type: 'test'
+  ...
+# Subtest: vertical and mixed elevation measurements use scene units, not pixels
+ok 108 - vertical and mixed elevation measurements use scene units, not pixels
+  ---
+  duration_ms: 0.223874
+  type: 'test'
+  ...
+# Subtest: invalid points, elevations and grid scales are rejected
+ok 109 - invalid points, elevations and grid scales are rejected
+  ---
+  duration_ms: 0.205038
+  type: 'test'
+  ...
+# Subtest: non-5ft grid scale works
+ok 110 - non-5ft grid scale works
+  ---
+  duration_ms: 0.091322
+  type: 'test'
+  ...
+# Subtest: Chromium and Firefox precise vendor stack accepted
+ok 111 - Chromium and Firefox precise vendor stack accepted
+  ---
+  duration_ms: 1.125191
+  type: 'test'
+  ...
+# Subtest: same filename elsewhere, unknown parent and deeper nested vendor frames rejected
+ok 112 - same filename elsewhere, unknown parent and deeper nested vendor frames rejected
+  ---
+  duration_ms: 0.16588
+  type: 'test'
+  ...
+# Subtest: actual V8 call stack from test module matches and only vendor distance is changed
+ok 113 - actual V8 call stack from test module matches and only vendor distance is changed
+  ---
+  duration_ms: 1.377267
+  type: 'test'
+  ...
+# Subtest: normal grid result, cost, options, multi-waypoint and native this remain intact
+ok 114 - normal grid result, cost, options, multi-waypoint and native this remain intact
+  ---
+  duration_ms: 1.796495
+  type: 'test'
+  ...
+# Subtest: non-square and gridless grids retain native calls even with vendor stack
+ok 115 - non-square and gridless grids retain native calls even with vendor stack
+  ---
+  duration_ms: 0.230564
+  type: 'test'
+  ...
+# Subtest: disabled and restored patch uses native vendor result
+ok 116 - disabled and restored patch uses native vendor result
+  ---
+  duration_ms: 0.420219
+  type: 'test'
+  ...
+# Subtest: base class patches made after installation still receive non-vendor calls
+ok 117 - base class patches made after installation still receive non-vendor calls
+  ---
+  duration_ms: 0.299124
+  type: 'test'
+  ...
+# Subtest: missing or non-configurable method cannot be patched
+ok 118 - missing or non-configurable method cannot be patched
+  ---
+  duration_ms: 0.107045
+  type: 'test'
+  ...
+# Subtest: restoring does not overwrite a third-party replacement
+ok 119 - restoring does not overwrite a third-party replacement
+  ---
+  duration_ms: 0.090791
+  type: 'test'
+  ...
+# Subtest: native wall gate is retained and blocked pair never reaches patch
+ok 120 - native wall gate is retained and blocked pair never reaches patch
+  ---
+  duration_ms: 0.268079
+  type: 'test'
+  ...
+# Subtest: larger token receiver uses nearest occupied cell, not art center
+ok 121 - larger token receiver uses nearest occupied cell, not art center
+  ---
+  duration_ms: 0.314966
+  type: 'test'
+  ...
+# Subtest: larger source and receiver retain native pair iteration and wall filtering
+ok 122 - larger source and receiver retain native pair iteration and wall filtering
+  ---
+  duration_ms: 0.451374
+  type: 'test'
+  ...
+# Subtest: native old/new movement origins support entering and leaving in either direction
+ok 123 - native old/new movement origins support entering and leaving in either direction
+  ---
+  duration_ms: 0.389805
+  type: 'test'
+  ...
+# Subtest: runtime probe checks actual imported helper and isolates ordinary ruler
+ok 124 - runtime probe checks actual imported helper and isolates ordinary ruler
+  ---
+  duration_ms: 0.449842
+  type: 'test'
+  ...
+# Subtest: runtime probe fails when vendor caller is not actually intercepted
+ok 125 - runtime probe fails when vendor caller is not actually intercepted
+  ---
+  duration_ms: 0.446658
+  type: 'test'
+  ...
+# Subtest: radius 5: planar circle agrees with all discrete offsets and angles
+ok 126 - radius 5: planar circle agrees with all discrete offsets and angles
+  ---
+  duration_ms: 1.982975
+  type: 'test'
+  ...
+# Subtest: radius 10: planar circle agrees with all discrete offsets and angles
+ok 127 - radius 10: planar circle agrees with all discrete offsets and angles
+  ---
+  duration_ms: 2.028952
+  type: 'test'
+  ...
+# Subtest: radius 15: planar circle agrees with all discrete offsets and angles
+ok 128 - radius 15: planar circle agrees with all discrete offsets and angles
+  ---
+  duration_ms: 3.57959
+  type: 'test'
+  ...
+# Subtest: radius 30: planar circle agrees with all discrete offsets and angles
+ok 129 - radius 30: planar circle agrees with all discrete offsets and angles
+  ---
+  duration_ms: 7.031946
+  type: 'test'
+  ...
+# Subtest: radius 60: planar circle agrees with all discrete offsets and angles
+ok 130 - radius 60: planar circle agrees with all discrete offsets and angles
+  ---
+  duration_ms: 20.726472
+  type: 'test'
+  ...
+# Subtest: radius 120: planar circle agrees with all discrete offsets and angles
+ok 131 - radius 120: planar circle agrees with all discrete offsets and angles
+  ---
+  duration_ms: 69.703624
+  type: 'test'
+  ...
+# Subtest: 2x2 source, 5ft radius: sampled vertices lie on occupied-center union
+ok 132 - 2x2 source, 5ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.596255
+  type: 'test'
+  ...
+# Subtest: 2x2 source, 10ft radius: sampled vertices lie on occupied-center union
+ok 133 - 2x2 source, 10ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.87617
+  type: 'test'
+  ...
+# Subtest: 2x2 source, 15ft radius: sampled vertices lie on occupied-center union
+ok 134 - 2x2 source, 15ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.066346
+  type: 'test'
+  ...
+# Subtest: 2x2 source, 30ft radius: sampled vertices lie on occupied-center union
+ok 135 - 2x2 source, 30ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.341235
+  type: 'test'
+  ...
+# Subtest: 2x2 source, 60ft radius: sampled vertices lie on occupied-center union
+ok 136 - 2x2 source, 60ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.48246
+  type: 'test'
+  ...
+# Subtest: 2x2 source, 120ft radius: sampled vertices lie on occupied-center union
+ok 137 - 2x2 source, 120ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 0.73788
+  type: 'test'
+  ...
+# Subtest: 3x3 source, 5ft radius: sampled vertices lie on occupied-center union
+ok 138 - 3x3 source, 5ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 7.226037
+  type: 'test'
+  ...
+# Subtest: 3x3 source, 10ft radius: sampled vertices lie on occupied-center union
+ok 139 - 3x3 source, 10ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.553232
+  type: 'test'
+  ...
+# Subtest: 3x3 source, 15ft radius: sampled vertices lie on occupied-center union
+ok 140 - 3x3 source, 15ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.387341
+  type: 'test'
+  ...
+# Subtest: 3x3 source, 30ft radius: sampled vertices lie on occupied-center union
+ok 141 - 3x3 source, 30ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.889089
+  type: 'test'
+  ...
+# Subtest: 3x3 source, 60ft radius: sampled vertices lie on occupied-center union
+ok 142 - 3x3 source, 60ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.574674
+  type: 'test'
+  ...
+# Subtest: 3x3 source, 120ft radius: sampled vertices lie on occupied-center union
+ok 143 - 3x3 source, 120ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 1.467838
+  type: 'test'
+  ...
+# Subtest: 4x4 source, 5ft radius: sampled vertices lie on occupied-center union
+ok 144 - 4x4 source, 5ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 3.396725
+  type: 'test'
+  ...
+# Subtest: 4x4 source, 10ft radius: sampled vertices lie on occupied-center union
+ok 145 - 4x4 source, 10ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 7.831655
+  type: 'test'
+  ...
+# Subtest: 4x4 source, 15ft radius: sampled vertices lie on occupied-center union
+ok 146 - 4x4 source, 15ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 0.584808
+  type: 'test'
+  ...
+# Subtest: 4x4 source, 30ft radius: sampled vertices lie on occupied-center union
+ok 147 - 4x4 source, 30ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 6.283541
+  type: 'test'
+  ...
+# Subtest: 4x4 source, 60ft radius: sampled vertices lie on occupied-center union
+ok 148 - 4x4 source, 60ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 2.288689
+  type: 'test'
+  ...
+# Subtest: 4x4 source, 120ft radius: sampled vertices lie on occupied-center union
+ok 149 - 4x4 source, 120ft radius: sampled vertices lie on occupied-center union
+  ---
+  duration_ms: 2.271193
+  type: 'test'
+  ...
+# Subtest: extremely short, disconnected footprint returns fallback rather than fake polygon
+ok 150 - extremely short, disconnected footprint returns fallback rather than fake polygon
+  ---
+  duration_ms: 0.094507
+  type: 'test'
+  ...
+# Subtest: rectangular 2x4 occupied footprint with 5ft radius is supported
+ok 151 - rectangular 2x4 occupied footprint with 5ft radius is supported
+  ---
+  duration_ms: 1.864633
+  type: 'test'
+  ...
+# Subtest: invalid/zero geometry does not create a boundary
+ok 152 - invalid/zero geometry does not create a boundary
+  ---
+  duration_ms: 0.094257
+  type: 'test'
+  ...
+# Subtest: square Equidistant native polygon is replaced by the true circular boundary
+ok 153 - square Equidistant native polygon is replaced by the true circular boundary
+  ---
+  duration_ms: 0.327955
+  type: 'test'
+  ...
+# Subtest: dynamic radius follows effect data and translates with animated origin
+ok 154 - dynamic radius follows effect data and translates with animated origin
+  ---
+  duration_ms: 0.184618
+  type: 'test'
+  ...
+# Subtest: visual wrapper preserves color/alpha, native collision entries and existing objects; restoration works
+ok 155 - visual wrapper preserves color/alpha, native collision entries and existing objects; restoration works
+  ---
+  duration_ms: 0.276491
+  type: 'test'
+  ...
+# Subtest: multiple simultaneous sources have independent colors and radius
+ok 156 - multiple simultaneous sources have independent colors and radius
+  ---
+  duration_ms: 0.141626
+  type: 'test'
+  ...
+# Subtest: non-square or disabled visual wrapper returns original
+ok 157 - non-square or disabled visual wrapper returns original
+  ---
+  duration_ms: 0.200591
+  type: 'test'
+  ...
+# Subtest: paired activation enables both only after the actual stack probe
+ok 158 - paired activation enables both only after the actual stack probe
+  ---
+  duration_ms: 1.036433
+  type: 'test'
+  ...
+# Subtest: disabled setting and incompatible vendor/version skip all vendor imports
+ok 159 - disabled setting and incompatible vendor/version skip all vendor imports
+  ---
+  duration_ms: 0.402354
+  type: 'test'
+  ...
+# Subtest: failed caller probe rolls back both patches and warns
+ok 160 - failed caller probe rolls back both patches and warns
+  ---
+  duration_ms: 0.350808
+  type: 'test'
+  ...
+# Subtest: failed visualization installation restores already installed distance patch
+ok 161 - failed visualization installation restores already installed distance patch
+  ---
+  duration_ms: 0.24117
+  type: 'test'
+  ...
+# Subtest: new setting defaults off; old setting retained but hidden; world and reload
+ok 162 - new setting defaults off; old setting retained but hidden; world and reload
+  ---
+  duration_ms: 0.183586
+  type: 'test'
+  ...
+# Subtest: module registers init even when game is not yet available at evaluation
+ok 163 - module registers init even when game is not yet available at evaluation
+  ---
+  duration_ms: 23.441338
+  type: 'test'
+  ...
+# Subtest: old selection and multiple saved selections render as checked boxes
+ok 164 - old selection and multiple saved selections render as checked boxes
+  ---
+  duration_ms: 0.908307
+  type: 'test'
+  ...
+# Subtest: pack names and values are escaped
+ok 165 - pack names and values are escaped
+  ---
+  duration_ms: 0.178779
+  type: 'test'
+  ...
+# Subtest: filter preserves hidden selections and allows independent additional selection
+ok 166 - filter preserves hidden selections and allows independent additional selection
+  ---
+  duration_ms: 0.995303
+  type: 'test'
+  ...
+# Subtest: clear removes all selections even if filtered out
+ok 167 - clear removes all selections even if filtered out
+  ---
+  duration_ms: 0.252506
+  type: 'test'
+  ...
+# Subtest: search Enter does not submit form
+ok 168 - search Enter does not submit form
+  ---
+  duration_ms: 0.159812
+  type: 'test'
+  ...
+# [Coast Forge] Precise Aura Rendering: unsupported rendering state; original visualization retained Error: mock
+#     at environment.game.settings.get (file:///tmp/cfi24/tests/precise-aura-rendering.test.mjs:38:129)
+#     at Object.wrapped (file:///tmp/cfi24/scripts/precise-aura-rendering.mjs:81:30)
+#     at TestContext.<anonymous> (file:///tmp/cfi24/tests/precise-aura-rendering.test.mjs:38:291)
+#     at Test.runInAsyncScope (node:async_hooks:214:14)
+#     at Test.run (node:internal/test_runner/test:1047:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+#     at Test.postRun (node:internal/test_runner/test:1173:19)
+#     at Test.run (node:internal/test_runner/test:1101:12)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: 60 feet on 100px/5ft square grid is exactly 1200px, not 1250
+ok 169 - 60 feet on 100px/5ft square grid is exactly 1200px, not 1250
+  ---
+  duration_ms: 1.569206
+  type: 'test'
+  ...
+# Subtest: 2x2 source extends by occupied cell center, not token external radius
+ok 170 - 2x2 source extends by occupied cell center, not token external radius
+  ---
+  duration_ms: 1.440989
+  type: 'test'
+  ...
+# Subtest: all sampled 2x2 vertices lie on union boundary
+ok 171 - all sampled 2x2 vertices lie on union boundary
+  ---
+  duration_ms: 1.291663
+  type: 'test'
+  ...
+# Subtest: 3x3 footprint with 10ft radius is supported
+ok 172 - 3x3 footprint with 10ft radius is supported
+  ---
+  duration_ms: 1.265996
+  type: 'test'
+  ...
+# Subtest: small radius relative to large footprint returns fallback
+ok 173 - small radius relative to large footprint returns fallback
+  ---
+  duration_ms: 0.168334
+  type: 'test'
+  ...
+# Subtest: invalid/zero radius returns fallback
+ok 174 - invalid/zero radius returns fallback
+  ---
+  duration_ms: 0.189265
+  type: 'test'
+  ...
+# Subtest: invalid positions and oversized footprint return fallback
+ok 175 - invalid positions and oversized footprint return fallback
+  ---
+  duration_ms: 0.128106
+  type: 'test'
+  ...
+# Subtest: correct boundary replaces only exact square circle
+ok 176 - correct boundary replaces only exact square circle
+  ---
+  duration_ms: 0.343569
+  type: 'test'
+  ...
+# Subtest: non-exact or non-circular settings retain original
+ok 177 - non-exact or non-circular settings retain original
+  ---
+  duration_ms: 0.285274
+  type: 'test'
+  ...
+# Subtest: gridless and hex retain original
+ok 178 - gridless and hex retain original
+  ---
+  duration_ms: 0.384437
+  type: 'test'
+  ...
+# Subtest: unexpected vendor boundary or missing API retains original
+ok 179 - unexpected vendor boundary or missing API retains original
+  ---
+  duration_ms: 0.283591
+  type: 'test'
+  ...
+# Subtest: visual position follows animation
+ok 180 - visual position follows animation
+  ---
+  duration_ms: 0.850203
+  type: 'test'
+  ...
+# Subtest: wrapper preserves collision entries, radius and source; no input mutation
+ok 181 - wrapper preserves collision entries, radius and source; no input mutation
+  ---
+  duration_ms: 0.312874
+  type: 'test'
+  ...
+# Subtest: disabled setting returns original object and wrapper is idempotent
+ok 182 - disabled setting returns original object and wrapper is idempotent
+  ---
+  duration_ms: 0.183706
+  type: 'test'
+  ...
+# Subtest: missing method does not patch
+ok 183 - missing method does not patch
+  ---
+  duration_ms: 0.3999
+  type: 'test'
+  ...
+# Subtest: native rendering exceptions still propagate
+ok 184 - native rendering exceptions still propagate
+  ---
+  duration_ms: 0.398258
+  type: 'test'
+  ...
+# Subtest: patch error falls back to original
+ok 185 - patch error falls back to original
+  ---
+  duration_ms: 1.099854
+  type: 'test'
+  ...
+# Subtest: copy compendium effect, preserve mechanics and flags, use feature image, link to activity and journal
+ok 186 - copy compendium effect, preserve mechanics and flags, use feature image, link to activity and journal
+  ---
+  duration_ms: 4.78661
+  type: 'test'
+  ...
+# Subtest: custom effect artwork wins over feature image
+ok 187 - custom effect artwork wins over feature image
+  ---
+  duration_ms: 0.541505
+  type: 'test'
+  ...
+# Subtest: explicit journal placeholder requires source; no plain text fallback
+ok 188 - explicit journal placeholder requires source; no plain text fallback
+  ---
+  duration_ms: 0.644214
+  type: 'test'
+  ...
+# Subtest: reject missing
+ok 189 - reject missing
+  ---
+  duration_ms: 0.523519
+  type: 'test'
+  ...
+# Subtest: reject ambiguous
+ok 190 - reject ambiguous
+  ---
+  duration_ms: 0.231095
+  type: 'test'
+  ...
+# Subtest: reject unconfigured
+ok 191 - reject unconfigured
+  ---
+  duration_ms: 0.312443
+  type: 'test'
+  ...
+# Subtest: reject wrong type
+ok 192 - reject wrong type
+  ---
+  duration_ms: 0.343849
+  type: 'test'
+  ...
+# Subtest: reject no embedded effect
+ok 193 - reject no embedded effect
+  ---
+  duration_ms: 0.241701
+  type: 'test'
+  ...
+# Subtest: reject multiple embedded effects
+ok 194 - reject multiple embedded effects
+  ---
+  duration_ms: 0.706945
+  type: 'test'
+  ...
+# Subtest: explicit effect name and onSave flag
+ok 195 - explicit effect name and onSave flag
+  ---
+  duration_ms: 0.898083
+  type: 'test'
+  ...
+# Subtest: missing activity fails
+ok 196 - missing activity fails
+  ---
+  duration_ms: 0.486745
+  type: 'test'
+  ...
+# Subtest: external item grant resolves actual compendium UUID
+ok 197 - external item grant resolves actual compendium UUID
+  ---
+  duration_ms: 0.71727
+  type: 'test'
+  ...
+# Subtest: legacy items untouched
+ok 198 - legacy items untouched
+  ---
+  duration_ms: 0.254109
+  type: 'test'
+  ...
+# Subtest: dropdown offers journal packs and individual world journal entries, not items
+ok 199 - dropdown offers journal packs and individual world journal entries, not items
+  ---
+  duration_ms: 7.760131
+  type: 'test'
+  ...
+# Subtest: world journal page resolves to its UUID
+ok 200 - world journal page resolves to its UUID
+  ---
+  duration_ms: 1.53818
+  type: 'test'
+  ...
+# Subtest: world journal entry resolves to its UUID
+ok 201 - world journal entry resolves to its UUID
+  ---
+  duration_ms: 0.101207
+  type: 'test'
+  ...
+# Subtest: journal compendium page is resolvable
+ok 202 - journal compendium page is resolvable
+  ---
+  duration_ms: 0.150117
+  type: 'test'
+  ...
+# Subtest: duplicate matching journal names rejected, including pages
+ok 203 - duplicate matching journal names rejected, including pages
+  ---
+  duration_ms: 0.252957
+  type: 'test'
+  ...
+# Subtest: description only journal link does not copy active effect
+ok 204 - description only journal link does not copy active effect
+  ---
+  duration_ms: 0.227109
+  type: 'test'
+  ...
+# Subtest: effect only still works without journal selection
+ok 205 - effect only still works without journal selection
+  ---
+  duration_ms: 0.245516
+  type: 'test'
+  ...
+# Subtest: missing selected world journal rejected
+ok 206 - missing selected world journal rejected
+  ---
+  duration_ms: 0.223264
+  type: 'test'
+  ...
+# Subtest: exact entry takes precedence over its own identically named page
+ok 207 - exact entry takes precedence over its own identically named page
+  ---
+  duration_ms: 0.130229
+  type: 'test'
+  ...
+# Subtest: journal pack read once for repeated condition links in one import
+ok 208 - journal pack read once for repeated condition links in one import
+  ---
+  duration_ms: 0.203375
+  type: 'test'
+  ...
+# Coast Forge | Error: Missing: not found in available Item compendiums.
+#     at file:///tmp/cfi24/scripts/references.mjs:72:34
+#     at async generateScrolls (file:///tmp/cfi24/scripts/scrolls.mjs:157:15)
+#     at async openImporter (file:///tmp/cfi24/scripts/main.mjs:365:25)
+#     at async TestContext.<anonymous> (file:///tmp/cfi24/tests/scroll-import-workflow.test.mjs:21:112)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: scroll-only JSON flows through actual importer preview and creation
+ok 209 - scroll-only JSON flows through actual importer preview and creation
+  ---
+  duration_ms: 5.85572
+  type: 'test'
+  ...
+# Subtest: cancelled scroll preview never creates items
+ok 210 - cancelled scroll preview never creates items
+  ---
+  duration_ms: 0.735827
+  type: 'test'
+  ...
+# Subtest: missing spell never creates items or invokes native converter
+ok 211 - missing spell never creates items or invokes native converter
+  ---
+  duration_ms: 1.112263
+  type: 'test'
+  ...
+# Subtest: official scaling selected in dialog reaches linked activity
+ok 212 - official scaling selected in dialog reaches linked activity
+  ---
+  duration_ms: 1.136318
+  type: 'test'
+  ...
+# Subtest: scroll-only and mixed imports parse without changing schema version
+ok 213 - scroll-only and mixed imports parse without changing schema version
+  ---
+  duration_ms: 2.159121
+  type: 'test'
+  ...
+# Subtest: levels default to base, all expands 1–9, cantrips stay at 0
+ok 214 - levels default to base, all expands 1–9, cantrips stay at 0
+  ---
+  duration_ms: 1.828531
+  type: 'test'
+  ...
+# Subtest: reject invalid, duplicate, below-base and cantrip upcast levels
+ok 215 - reject invalid, duplicate, below-base and cantrip upcast levels
+  ---
+  duration_ms: 0.412348
+  type: 'test'
+  ...
+# Subtest: fixed challenge table uses scroll level not original spell level
+ok 216 - fixed challenge table uses scroll level not original spell level
+  ---
+  duration_ms: 0.297261
+  type: 'test'
+  ...
+# Subtest: generates nine independent native requests with fixed levels and no dialogs
+ok 217 - generates nine independent native requests with fixed levels and no dialogs
+  ---
+  duration_ms: 4.737218
+  type: 'test'
+  ...
+# Subtest: copies source data without mutation, strips timers and macro hooks
+ok 218 - copies source data without mutation, strips timers and macro hooks
+  ---
+  duration_ms: 0.874277
+  type: 'test'
+  ...
+# Subtest: fixed save DC, preserves effect links, substitutes item.level in formulas
+ok 219 - fixed save DC, preserves effect links, substitutes item.level in formulas
+  ---
+  duration_ms: 0.753672
+  type: 'test'
+  ...
+# Subtest: multi-pack search and ambiguity handling use same resolver
+ok 220 - multi-pack search and ambiguity handling use same resolver
+  ---
+  duration_ms: 1.45506
+  type: 'test'
+  ...
+# Subtest: missing source and expansion limit stop before conversion
+ok 221 - missing source and expansion limit stop before conversion
+  ---
+  duration_ms: 0.821662
+  type: 'test'
+  ...
+# Subtest: duplicate variant names stop before conversion
+ok 222 - duplicate variant names stop before conversion
+  ---
+  duration_ms: 0.608722
+  type: 'test'
+  ...
+# Subtest: explicit followups have no item consumption; spent scroll retained
+ok 223 - explicit followups have no item consumption; spent scroll retained
+  ---
+  duration_ms: 0.723178
+  type: 'test'
+  ...
+# Subtest: price override and image are explicit; source prices otherwise retained
+ok 224 - price override and image are explicit; source prices otherwise retained
+  ---
+  duration_ms: 0.528056
+  type: 'test'
+  ...
+# Subtest: invalid native output aborts rather than inventing a scroll
+ok 225 - invalid native output aborts rather than inventing a scroll
+  ---
+  duration_ms: 0.336417
+  type: 'test'
+  ...
+# Subtest: all scroll levels lead with the correct English ordinal, including cantrip
+ok 226 - all scroll levels lead with the correct English ordinal, including cantrip
+  ---
+  duration_ms: 0.207341
+  type: 'test'
+  ...
+# Subtest: generated names and description headings use level-first naming
+ok 227 - generated names and description headings use level-first naming
+  ---
+  duration_ms: 2.421421
+  type: 'test'
+  ...
+# Subtest: default Cast scrolls link source UUID, use caster values and consume a single scroll, not a slot
+ok 228 - default Cast scrolls link source UUID, use caster values and consume a single scroll, not a slot
+  ---
+  duration_ms: 3.581283
+  type: 'test'
+  ...
+# Subtest: official Cast mode sets only fixed challenge values for actual scroll level
+ok 229 - official Cast mode sets only fixed challenge values for actual scroll level
+  ---
+  duration_ms: 0.763307
+  type: 'test'
+  ...
+# Subtest: per-request mode overrides dialog default; bad modes rejected
+ok 230 - per-request mode overrides dialog default; bad modes rejected
+  ---
+  duration_ms: 0.623044
+  type: 'test'
+  ...
+# Subtest: Cast cantrip remains level zero; fixed name and level-specific price override retained
+ok 231 - Cast cantrip remains level zero; fixed name and level-specific price override retained
+  ---
+  duration_ms: 0.514546
+  type: 'test'
+  ...
+# Subtest: Cast source duration override is manual, concentration preserved; original source effects untouched
+ok 232 - Cast source duration override is manual, concentration preserved; original source effects untouched
+  ---
+  duration_ms: 0.586811
+  type: 'test'
+  ...
+# Subtest: legacy follow-up requests explicitly retain old behavior; Cast cannot silently pretend to support followups
+ok 233 - legacy follow-up requests explicitly retain old behavior; Cast cannot silently pretend to support followups
+  ---
+  duration_ms: 0.789544
+  type: 'test'
+  ...
+# Subtest: source activities with disabled slot consumption are explicitly warned about
+ok 234 - source activities with disabled slot consumption are explicitly warned about
+  ---
+  duration_ms: 0.292444
+  type: 'test'
+  ...
+# Subtest: all source activities skipping linked consumption are blocked, not imported as free scrolls
+ok 235 - all source activities skipping linked consumption are blocked, not imported as free scrolls
+  ---
+  duration_ms: 0.217716
+  type: 'test'
+  ...
+# Subtest: native race and species alias accepted, other unknown types still rejected
+ok 236 - native race and species alias accepted, other unknown types still rejected
+  ---
+  duration_ms: 2.228692
+  type: 'test'
+  ...
+# Subtest: Veyraki fixture builds one species and six correctly classified feats
+ok 237 - Veyraki fixture builds one species and six correctly classified feats
+  ---
+  duration_ms: 4.819518
+  type: 'test'
+  ...
+# Subtest: native level zero size and skill choice retained, no invented ability scores
+ok 238 - native level zero size and skill choice retained, no invented ability scores
+  ---
+  duration_ms: 5.625517
+  type: 'test'
+  ...
+# Subtest: six local Species grants linked with array advancement data
+ok 239 - six local Species grants linked with array advancement data
+  ---
+  duration_ms: 2.532852
+  type: 'test'
+  ...
+# Subtest: six local Species grants linked with object advancement data
+ok 240 - six local Species grants linked with object advancement data
+  ---
+  duration_ms: 0.842541
+  type: 'test'
+  ...
+# Subtest: two independent long rest resources; self temp HP and ten-minute utility
+ok 241 - two independent long rest resources; self temp HP and ten-minute utility
+  ---
+  duration_ms: 1.030945
+  type: 'test'
+  ...
+# Subtest: external native race lookup supported
+ok 242 - external native race lookup supported
+  ---
+  duration_ms: 0.646597
+  type: 'test'
+  ...
+# Subtest: skip never writes
+ok 243 - skip never writes
+  ---
+  duration_ms: 3.456592
+  type: 'test'
+  ...
+# Subtest: icons-only changes only selected icon
+ok 244 - icons-only changes only selected icon
+  ---
+  duration_ms: 0.385969
+  type: 'test'
+  ...
+# Subtest: icons-only without selection never writes
+ok 245 - icons-only without selection never writes
+  ---
+  duration_ms: 0.314486
+  type: 'test'
+  ...
+# Subtest: full update replaces system and effects, preserves UUID, folder, flags and original image
+ok 246 - full update replaces system and effects, preserves UUID, folder, flags and original image
+  ---
+  duration_ms: 0.719994
+  type: 'test'
+  ...
+# Subtest: full update can apply new selected image and remove obsolete effects
+ok 247 - full update can apply new selected image and remove obsolete effects
+  ---
+  duration_ms: 0.338952
+  type: 'test'
+  ...
+# Subtest: same effect ID updates embedded doc
+ok 248 - same effect ID updates embedded doc
+  ---
+  duration_ms: 0.456792
+  type: 'test'
+  ...
+# Subtest: actor full update blocked before writes
+ok 249 - actor full update blocked before writes
+  ---
+  duration_ms: 0.422203
+  type: 'test'
+  ...
+# Subtest: invalid embedded IDs rejected before writes
+ok 250 - invalid embedded IDs rejected before writes
+  ---
+  duration_ms: 0.320434
+  type: 'test'
+  ...
+# Subtest: match only same name and type
+ok 251 - match only same name and type
+  ---
+  duration_ms: 0.53775
+  type: 'test'
+  ...
+# Subtest: generated scrolls match their legacy name without matching other levels or ordinary items
+ok 252 - generated scrolls match their legacy name without matching other levels or ordinary items
+  ---
+  duration_ms: 0.602284
+  type: 'test'
+  ...
+# Subtest: full update switches a copied scroll to Cast and preserves its document and chosen icon
+ok 253 - full update switches a copied scroll to Cast and preserves its document and chosen icon
+  ---
+  duration_ms: 0.649401
+  type: 'test'
+  ...
+# Subtest: old pack setting migrates and multiple selections deduplicate
+ok 254 - old pack setting migrates and multiple selections deduplicate
+  ---
+  duration_ms: 1.296199
+  type: 'test'
+  ...
+# Subtest: two preferred packs can supply different spells and straight/curly apostrophe
+ok 255 - two preferred packs can supply different spells and straight/curly apostrophe
+  ---
+  duration_ms: 0.823674
+  type: 'test'
+  ...
+# Subtest: automatic fallback when selected pack misses a spell
+ok 256 - automatic fallback when selected pack misses a spell
+  ---
+  duration_ms: 1.099815
+  type: 'test'
+  ...
+# Subtest: automatic search without selection filters spell vs feat
+ok 257 - automatic search without selection filters spell vs feat
+  ---
+  duration_ms: 0.313665
+  type: 'test'
+  ...
+# Subtest: preferred matching pack wins over unselected duplicate
+ok 258 - preferred matching pack wins over unselected duplicate
+  ---
+  duration_ms: 0.163017
+  type: 'test'
+  ...
+# Subtest: ambiguous selected and automatic matches fail with pack IDs
+ok 259 - ambiguous selected and automatic matches fail with pack IDs
+  ---
+  duration_ms: 0.691002
+  type: 'test'
+  ...
+# Subtest: explicit pack is strict, no fallback
+ok 260 - explicit pack is strict, no fallback
+  ---
+  duration_ms: 0.250283
+  type: 'test'
+  ...
+# Subtest: missing, invalid pack and invalid item type fail
+ok 261 - missing, invalid pack and invalid item type fail
+  ---
+  duration_ms: 0.229953
+  type: 'test'
+  ...
+# Subtest: pack index read once across references
+ok 262 - pack index read once across references
+  ---
+  duration_ms: 0.373211
+  type: 'test'
+  ...
+# Subtest: description link uses exact same UUID as explicitly pinned grant even when preferred source differs
+ok 263 - description link uses exact same UUID as explicitly pinned grant even when preferred source differs
+  ---
+  duration_ms: 1.30338
+  type: 'test'
+  ...
+# Subtest: plain mentions and native links unchanged; description-only item references supported
+ok 264 - plain mentions and native links unchanged; description-only item references supported
+  ---
+  duration_ms: 0.674998
+  type: 'test'
+  ...
+# Subtest: unresolved explicit description link blocks import
+ok 265 - unresolved explicit description link blocks import
+  ---
+  duration_ms: 0.243563
+  type: 'test'
+  ...
+# Subtest: item folder choices include nested path but not actor folders
+ok 266 - item folder choices include nested path but not actor folders
+  ---
+  duration_ms: 6.823374
+  type: 'test'
+  ...
+# Subtest: selected folder resolves exactly, invalid/deleted folder is rejected
+ok 267 - selected folder resolves exactly, invalid/deleted folder is rejected
+  ---
+  duration_ms: 0.237604
+  type: 'test'
+  ...
+# Subtest: complete Creator subclass resolves mixed spell and feature grants, preserves levels and descriptions
+ok 268 - complete Creator subclass resolves mixed spell and feature grants, preserves levels and descriptions
+  ---
+  duration_ms: 3.694176
+  type: 'test'
+  ...
+# Subtest: manifest includes original entrypoint and additive patch
+ok 269 - manifest includes original entrypoint and additive patch
+  ---
+  duration_ms: 2.019959
+  type: 'test'
+  ...
+# Subtest: existing example parses: 29-legendary-cantrips-TEST.json
+ok 270 - existing example parses: 29-legendary-cantrips-TEST.json
+  ---
+  duration_ms: 0.726944
+  type: 'test'
+  ...
+# Subtest: existing example parses: 30-the-golden-ledger-auto.json
+ok 271 - existing example parses: 30-the-golden-ledger-auto.json
+  ---
+  duration_ms: 0.382484
+  type: 'test'
+  ...
+# Subtest: existing example parses: 30-the-golden-ledger-v2.json
+ok 272 - existing example parses: 30-the-golden-ledger-v2.json
+  ---
+  duration_ms: 0.361614
+  type: 'test'
+  ...
+# Subtest: existing example parses: 33-drenching-slam-compendium-TEST.json
+ok 273 - existing example parses: 33-drenching-slam-compendium-TEST.json
+  ---
+  duration_ms: 0.293946
+  type: 'test'
+  ...
+# Subtest: existing example parses: 35-creators-sorcery-v2-TEST.json
+ok 274 - existing example parses: 35-creators-sorcery-v2-TEST.json
+  ---
+  duration_ms: 1.678634
+  type: 'test'
+  ...
+# Subtest: existing example parses: 36-ring-of-sun-v2.json
+ok 275 - existing example parses: 36-ring-of-sun-v2.json
+  ---
+  duration_ms: 0.319333
+  type: 'test'
+  ...
+# Subtest: existing example parses: 54-spell-scrolls-TEST.json
+ok 276 - existing example parses: 54-spell-scrolls-TEST.json
+  ---
+  duration_ms: 0.389575
+  type: 'test'
+  ...
+# Subtest: existing example parses: 64-linked-scrolls-TEST.json
+ok 277 - existing example parses: 64-linked-scrolls-TEST.json
+  ---
+  duration_ms: 0.534455
+  type: 'test'
+  ...
+# Subtest: existing example parses: 65-veyraki-species.json
+ok 278 - existing example parses: 65-veyraki-species.json
+  ---
+  duration_ms: 0.70356
+  type: 'test'
+  ...
+# Subtest: existing example parses: 71-tactician-summons-TEST.json
+ok 279 - existing example parses: 71-tactician-summons-TEST.json
+  ---
+  duration_ms: 1.032737
+  type: 'test'
+  ...
+# Subtest: existing example parses: 72-tactician-advanced-summons-TEST.json
+ok 280 - existing example parses: 72-tactician-advanced-summons-TEST.json
+  ---
+  duration_ms: 1.319083
+  type: 'test'
+  ...
+# Subtest: existing example parses: 73-aura-effects-TEST.json
+ok 281 - existing example parses: 73-aura-effects-TEST.json
+  ---
+  duration_ms: 1.519674
+  type: 'test'
+  ...
+# Subtest: patch registers independent opt-in world setting; disabled startup does not load vendor
+ok 282 - patch registers independent opt-in world setting; disabled startup does not load vendor
+  ---
+  duration_ms: 10.436512
+  type: 'test'
+  ...
+# Subtest: test manifest replaces only the legacy aura entrypoint, preserves original importer and ID
+ok 283 - test manifest replaces only the legacy aura entrypoint, preserves original importer and ID
+  ---
+  duration_ms: 1.36563
+  type: 'test'
+  ...
+# Subtest: candidate manifest and download pinned to prerelease tag, not latest
+ok 284 - candidate manifest and download pinned to prerelease tag, not latest
+  ---
+  duration_ms: 0.118001
+  type: 'test'
+  ...
+1..284
+# tests 284
+# suites 0
+# pass 284
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 619.107687

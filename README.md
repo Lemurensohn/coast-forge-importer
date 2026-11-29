@@ -1,8 +1,16 @@
-# Coast Forge Importer – v0.2.3
+# Coast Forge Importer – v0.2.4-test.1 (experimental candidate)
 
 Foundry VTT v13 / dnd5e 5.x (Referenz 5.2.5), D&D 2024. Midi-QOL und DAE können installiert bleiben. Die Automatisierung einzelner importierter Mechaniken ist jeweils in Foundry zu prüfen.
 
-## Neu in v0.2.3 — Precise Aura Rendering (experimental)
+## Neu in v0.2.4-test.1 — Independent Aura Distance (test build)
+
+- **Nicht als stabilen Release installieren.** Gleiche Modul-ID; auf einer gesicherten, separaten Testinstallation prüfen. GitHub Pre-release `v0.2.4-test.1`, kein Latest-Release. Die neue `module.json` verweist auf den Test-Tag.
+- Neues optionales World Setting **Independent Aura Distance (Experimental)**, standardmäßig aus. Auf Square Grids: euklidische Aura-Distanz unabhängig von Foundry-Diagonalregeln, passende kreisförmige/abgerundete Darstellung. Normales D&D Movement und Ruler bleiben unverändert. Aura Effects 1.5.2 / Foundry v13 erforderlich.
+- Der v0.2.3 Visual-only-Patch wird nicht mehr geladen; alte Einstellung bleibt verborgen gespeichert. Die neue Einstellung koppelt Mechanik und Darstellung. Version-/Aufrufschutz und browserseitiger Starttest; bei Inkompatibilität lokal Originalverhalten. Keine neue Effektverteilung, keine Timer oder Combat Hooks.
+- Alle Clients neu laden, Ready-Meldung prüfen, vorhandene Aura-Quellen einmal aus/an schalten. Native Effektverteilung bleibt zuständig; keine Reimports. Bei Fehlern Option deaktivieren, alle Clients neu laden, Auren aus/an.
+- Vollständige v0.2.3 Source übernommen: 223/223 Baseline, 284/284 lokale Tests (61 neue). Kein Foundry-Livetest in der Entwicklungsumgebung. Die genaue Browser-Aufrufpfadprüfung ist experimentell; 2D Visualisierung bildet keine Höhen-/Wand-/Filter-Garantie ab, große Tokens angenähert. Alle Clients und echte Effektübertragung vor stabilem Release testen. Siehe `INDEPENDENT-AURA-QA.md` und Standard v2.20.
+
+## Historisch: v0.2.3 — Precise Aura Rendering (in diesem Build nicht aktiv)
 
 - Optional world setting **Precise Aura Rendering**, default off, reload all clients after changing it. Requires Foundry v13, Aura Effects exactly 1.5.2, square grid, Exact diagonals and Show Circles with Exact Diagonals. No reimport.
 - Corrects the planar drawn boundary of existing and newly imported auras. One-cell sources use the actual radius; large footprints use an approximate union of occupied cell-center circles when supported. Unsupported geometries keep the native rendering. This is not a target-eligibility indicator: elevation, disposition, filters, walls and receiver footprint may still matter.
@@ -26,8 +34,8 @@ Repository: https://github.com/Lemurensohn/coast-forge-importer
 Manifest: https://github.com/Lemurensohn/coast-forge-importer/releases/latest/download/module.json
 
 1. Bestehende Welt sichern. Die Version zunächst in einer Testwelt prüfen.
-2. Inhalt von `coast-forge-importer-github-source-v0.2.3.zip` in das vorhandene GitHub-Repository übernehmen (Dateien zusammenführen/überschreiben, nicht das Repository löschen). Vorhandene ältere Tests, Beispiele, IMPORT_FORMAT.md und QA-Dokumentation beibehalten. `module.json` gehört ins Repository-Stammverzeichnis.
-3. GitHub-Release mit neuem Tag `v0.2.3` erstellen. Die separate `module.json` und `coast-forge-importer-v0.2.3.zip` als Release-Assets anhängen, dann veröffentlichen. Die Release-ZIP nicht erneut komprimieren: das Manifest befindet sich bereits im Archiv-Stammverzeichnis.
+2. Inhalt von `coast-forge-importer-github-source-v0.2.4-test.1.zip` in das vorhandene GitHub-Repository übernehmen (Dateien zusammenführen/überschreiben, nicht das Repository löschen). Vorhandene ältere Tests, Beispiele, IMPORT_FORMAT.md und QA-Dokumentation beibehalten. `module.json` gehört ins Repository-Stammverzeichnis.
+3. GitHub **Pre-release** mit Tag `v0.2.4-test.1` erstellen. Die separate `module.json` und `coast-forge-importer-v0.2.4-test.1.zip` als Release-Assets anhängen. Nicht als Latest markieren. Die Release-ZIP nicht erneut komprimieren: das Manifest befindet sich bereits im Archiv-Stammverzeichnis.
 4. Auf The Forge das Custom-Modul aktualisieren. Wenn der automatische Update-Check die Version noch nicht erkennt, dasselbe Manifest für den Update-/Installationsvorgang verwenden. Welt neu starten bzw. Browser neu laden und Modulversion prüfen.
 5. In Foundry als GM im Item-Verzeichnis **Coast Forge Import** öffnen. Alternativ im Script-Makro: `game.modules.get("coast-forge-importer").api.open();`
 6. JSON/TXT auswählen oder JSON-Text einfügen, Ziel wählen und auf **Vorschau prüfen** klicken. Pro Item optional **Bild wählen**, Bild auswählen, Vorschau kontrollieren und anschließend **Importieren**.

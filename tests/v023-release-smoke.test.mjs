@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {parseImport} from '../scripts/schema.mjs';
 const root=new URL('../',import.meta.url);
-const manifest=JSON.parse(readFileSync(new URL('module.json',root),'utf8'));
+const manifest=JSON.parse(readFileSync(new URL('tests/fixtures/v023-module.json',root),'utf8'));
 test('manifest includes original entrypoint and additive patch',()=>{
  assert.equal(manifest.id,'coast-forge-importer');assert.equal(manifest.version,'0.2.3');assert.deepEqual(manifest.esmodules,['scripts/main.mjs','scripts/precise-aura-rendering.mjs']);
  for(const path of [...manifest.esmodules,...manifest.styles]) assert.ok(readFileSync(new URL(path,root)).length);
