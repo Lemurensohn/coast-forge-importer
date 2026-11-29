@@ -506,3 +506,6 @@ Live-Befund v0.1.5: beim Ausklappen der Compendium-Referenzen waren untere Felde
 - Do not attach redundant global bonuses for proficiencies already granted via native advancement. Passive traits do not need activities or effects. Resources for distinct limited-use traits remain independent.
 - Consumable requirements tied to unspecified actor inventory items, conditional triggers, and direct exhaustion changes remain manual unless explicitly and reliably implemented. No automatic effect timers or turn hooks.
 - Veyraki is the initial regression fixture. Native Foundry and Midi-QOL live test still required.
+
+## Mandatory release URL correction (v0.2.5 packaging)
+- Regular releases: `manifest` must always be `https://github.com/Lemurensohn/coast-forge-importer/releases/latest/download/module.json`; `download` must point to the exact version-tagged release ZIP. Verify the standalone manifest and both ZIP manifests are identical. Never pin a normal release manifest to its own tag. Keep the historical test-build manifest as a fixture; users on the pinned build must transition via the stable manifest URL.

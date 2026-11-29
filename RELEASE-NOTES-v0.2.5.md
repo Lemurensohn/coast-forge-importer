@@ -14,3 +14,6 @@
 
 ### Installation
 Update the module and fully stop/restart the Forge server. Set Grid Diagonals to Equidistant, enable Independent Aura Distance (Experimental), reload all clients, check the Ready message, and toggle existing aura sources off/on. If a client fails, disable the option and reload all clients before recalculating aura recipients. Back up the world before installing.
+
+### Manifest packaging correction
+- Restored the stable latest-release manifest URL for automatic update discovery, while retaining the version-specific ZIP URL. No runtime code changes. Users on the pinned test build may need to install via the stable manifest URL once.

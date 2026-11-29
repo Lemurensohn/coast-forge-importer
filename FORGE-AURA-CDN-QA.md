@@ -14,3 +14,6 @@ Node tests: 284 baseline + 10 added = 294. Recorded browser trace (world hostnam
 
 ## Limits
 No real Foundry browser/server or multiplayer test was run here. Successful startup confirms the distance probe and wrapper installation, not complete visual or recipient behavior. Square grids only; large-token contours are approximate and unsupported geometries can retain native visuals. A planar aura is not proof of eligibility across elevation, walls, disposition and other filters. Browser callsite matching remains version-specific and experimental.
+
+## Manifest packaging correction
+The previous v0.2.5 manifest was pinned to its own release. Restore the stable latest-release manifest URL; retain exact version-specific ZIP download. The v0.2.5 release smoke test now explicitly asserts this. No runtime changes. Actual Forge installation still needs verification.
