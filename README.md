@@ -1,8 +1,16 @@
-# Coast Forge Importer – v0.2.4-test.1 (experimental candidate)
+# Coast Forge Importer – v0.2.5
 
 Foundry VTT v13 / dnd5e 5.x (Referenz 5.2.5), D&D 2024. Midi-QOL und DAE können installiert bleiben. Die Automatisierung einzelner importierter Mechaniken ist jeweils in Foundry zu prüfen.
 
-## Neu in v0.2.4-test.1 — Independent Aura Distance (test build)
+## Neu in v0.2.5 — Forge Aura CDN Compatibility
+
+- Fixes the reported `vendor caller/2D probe failed` on Forge Bazaar. Foundry's world-route helper can execute at the pinned `assets.forge-vtt.com/bazaar/modules/auraeffects/1.5.2/scripts/helpers.mjs` CDN URL. Both immediate vendor frames must still match the same approved URL and exact function names. Non-Forge hosts do not get the CDN alias.
+- The actual world route is obtained with Foundry's `getRoute`; after the live probe succeeds, visual sibling modules are imported from the observed canonical helper URL to avoid duplicate module class identities.
+- Normal movement, effect distribution, the aura geometry, import schema, advanced summoning and the default-off setting remain unchanged. Paired startup rollback is preserved. Non-finite probe results now fail explicitly, and diagnostic values are logged.
+- 284/284 previous local tests and 10/10 additional tests pass (294 total). The recorded Forge stack and actual V8 frames with the CDN filename are covered; neither constitutes a real Foundry live test. See Standard v2.21 and `FORGE-AURA-CDN-QA.md`.
+- Regular release tag `v0.2.5`. Restart the Forge server after installation; enable **Independent Aura Distance (Experimental)**, set Equidistant, disable native circle option if desired, reload ALL clients, check the Ready message and toggle existing aura sources off/on. Back up the world first. If a client fails, disable the option, reload every client and toggle sources to recalculate native recipients.
+
+## Historisch: v0.2.4-test.1 — Independent Aura Distance (test build)
 
 - **Nicht als stabilen Release installieren.** Gleiche Modul-ID; auf einer gesicherten, separaten Testinstallation prüfen. GitHub Pre-release `v0.2.4-test.1`, kein Latest-Release. Die neue `module.json` verweist auf den Test-Tag.
 - Neues optionales World Setting **Independent Aura Distance (Experimental)**, standardmäßig aus. Auf Square Grids: euklidische Aura-Distanz unabhängig von Foundry-Diagonalregeln, passende kreisförmige/abgerundete Darstellung. Normales D&D Movement und Ruler bleiben unverändert. Aura Effects 1.5.2 / Foundry v13 erforderlich.

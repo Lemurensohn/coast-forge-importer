@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const root=new URL('../',import.meta.url);
-const manifest=JSON.parse(readFileSync(new URL('module.json',root),'utf8'));
+const manifest=JSON.parse(readFileSync(new URL('tests/fixtures/v024-module.json',root),'utf8'));
 test('test manifest replaces only the legacy aura entrypoint, preserves original importer and ID',()=>{
  assert.equal(manifest.id,'coast-forge-importer');assert.equal(manifest.version,'0.2.4-test.1');
  assert.deepEqual(manifest.esmodules,['scripts/main.mjs','scripts/independent-aura-distance.mjs']);

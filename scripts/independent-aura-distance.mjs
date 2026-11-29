@@ -1,10 +1,34 @@
-// Coast Forge 0.2.4 test candidate. Optional Aura Effects 1.5.2 compatibility.
+// Coast Forge 0.2.5. Optional Aura Effects 1.5.2 compatibility.
 // This is not a Foundry distance-rule change. Native Aura Effects remains the
 // owner of filters, wall tests, effect distribution and document changes.
 export const MODULE_ID = 'coast-forge-importer';
 export const SETTING = 'independentAuraDistance';
 export const LEGACY_SETTING = 'preciseAuraRendering';
 const VENDOR_VERSION = '1.5.2';
+const FORGE_HELPER_URL = `https://assets.forge-vtt.com/bazaar/modules/auraeffects/${VENDOR_VERSION}/scripts/helpers.mjs`;
+
+// Forge redirects Bazaar imports from the world URL to a versioned CDN URL.
+// Trust only the precise pinned vendor path, and only for a Forge world route.
+// Never accept a generic filename, arbitrary CDN, or other vendor version.
+export function helperURLCandidates(helperURL) {
+  if (typeof helperURL !== 'string' || !helperURL) return [];
+  const urls=[helperURL];
+  try {
+    const u=new URL(helperURL);
+    if(u.protocol==='https:' && u.hostname.endsWith('.forge-vtt.com') &&
+       !u.port && !u.username && !u.password && !u.search && !u.hash &&
+       u.pathname.endsWith('/modules/auraeffects/scripts/helpers.mjs')) urls.push(FORGE_HELPER_URL);
+  } catch { /* local test/import URL retained unchanged */ }
+  return [...new Set(urls)];
+}
+
+export function resolveHelperRoute(env=globalThis, moduleURL=import.meta.url) {
+  const route=env.foundry?.utils?.getRoute;
+  if(typeof route==='function' && env.location?.origin) {
+    return new URL(env.foundry.utils.getRoute('modules/auraeffects/scripts/helpers.mjs'),env.location.origin).href;
+  }
+  return new URL('../../auraeffects/scripts/helpers.mjs',moduleURL).href;
+}
 const warned = new Set();
 const number = Number.isFinite;
 const point = p => number(p?.x) && number(p?.y);
@@ -25,7 +49,7 @@ export function euclideanDistance(grid, a, b) {
 
 // JS module imports are immutable: the helper cannot be reassigned. Match
 // only the immediate private helper call AND its token-distance parent from
-// the exact installed vendor URL. Unknown stacks always use native distance.
+// the exact installed vendor URL (or pinned Forge CDN alias). Unknown stacks always use native distance.
 function frameMatches(line, fn, url) {
   if (typeof line !== 'string') return false;
   const s = line.trim();
@@ -34,13 +58,18 @@ function frameMatches(line, fn, url) {
   const m = chrome ?? firefox;
   return !!m && m[1] === fn && m[2] === url;
 }
-export function isAuraMeasurement(stack, helperURL) {
-  if (typeof stack !== 'string' || typeof helperURL !== 'string' || !helperURL) return false;
+export function matchedAuraHelperURL(stack, helperURL) {
+  if (typeof stack !== 'string') return null;
   const lines=stack.split('\n').map(s=>s.trim()).filter(Boolean);
   if (lines[0] === 'Error' || lines[0]?.startsWith('Error:')) lines.shift();
-  // Capture is in the wrapper itself; frame 0 is the wrapper.
-  return frameMatches(lines[1], 'getDistance', helperURL) &&
-         frameMatches(lines[2], 'getTokenToTokenDistance', helperURL);
+  // Capture is in the wrapper itself; frame 0 is the wrapper. Both frames
+  // must be from the SAME permitted helper module, never mixed origins.
+  return helperURLCandidates(helperURL).find(url=>
+    frameMatches(lines[1], 'getDistance', url) &&
+    frameMatches(lines[2], 'getTokenToTokenDistance', url)) ?? null;
+}
+export function isAuraMeasurement(stack, helperURL) {
+  return matchedAuraHelperURL(stack,helperURL)!==null;
 }
 
 export function installDistancePatch(SquareGrid, helperURL, {isEnabled=()=>true, stack=()=>null}={}) {
@@ -55,15 +84,17 @@ export function installDistancePatch(SquareGrid, helperURL, {isEnabled=()=>true,
     const fn=descriptor?.value ?? Reflect.get(Object.getPrototypeOf(proto),'measurePath',self);
     return Reflect.apply(fn,self,args);
   };
-  let hits=0;
+  let hits=0, matchedHelperURL=null;
   function coastAuraMeasurePath(...args) {
     try {
       const [waypoints]=args;
       if (isEnabled() && this.type===1 && !this.isGridless && args.length===1 &&
           Array.isArray(waypoints) && waypoints.length===2) {
         const distance=euclideanDistance(this,waypoints[0],waypoints[1]);
-        if (distance!==null && number(distance) &&
-            isAuraMeasurement(stack() ?? new Error().stack,helperURL)) {
+        const matched=distance!==null && number(distance)
+          ? matchedAuraHelperURL(stack() ?? new Error().stack,helperURL) : null;
+        if (matched) {
+          matchedHelperURL=matched;
           hits++;
           return {distance}; // Only this private vendor call reads the result.
         }
@@ -76,6 +107,7 @@ export function installDistancePatch(SquareGrid, helperURL, {isEnabled=()=>true,
   });
   return {
     get hits(){return hits;},
+    get matchedHelperURL(){return matchedHelperURL;},
     isInstalled:()=>proto.measurePath===coastAuraMeasurePath,
     restore(){
       if (proto.measurePath!==coastAuraMeasurePath) return false;
@@ -187,16 +219,17 @@ export function probeDistance(SquareGrid, helper, patch, grid=new SquareGrid({si
   const p={...grid.getCenterPoint(a),elevation:0},q={...grid.getCenterPoint(b),elevation:0};
   const n=patch.hits;
   const ordinary=grid.measurePath([p,q]).distance;
-  if(patch.hits!==n || Math.abs(ordinary-50)>1e-6) throw Error('ordinary movement probe failed');
+  if(patch.hits!==n || !number(ordinary) || Math.abs(ordinary-50)>1e-6) throw Error('ordinary movement probe failed');
   const actual=helper(src,dst,{collisionTypes:[]});
-  if(patch.hits!==n+1 || Math.abs(actual-Math.hypot(50,30))>1e-6) throw Error('vendor caller/2D probe failed');
+  if(patch.hits!==n+1 || !number(actual) || Math.abs(actual-Math.hypot(50,30))>1e-6) throw Error(`vendor caller/2D probe failed (actual=${actual}, expected=${Math.hypot(50,30)}, hits=${patch.hits-n})`);
   const elevated=helper(src,token(b,15),{collisionTypes:[]});
-  if(patch.hits!==n+2 || Math.abs(elevated-Math.hypot(50,30,15))>1e-6) throw Error('vendor 3D probe failed');
-  if(Math.abs(grid.measurePath([p,q]).distance-ordinary)>1e-6 || patch.hits!==n+2) throw Error('ordinary ruler probe failed');
+  if(patch.hits!==n+2 || !number(elevated) || Math.abs(elevated-Math.hypot(50,30,15))>1e-6) throw Error('vendor 3D probe failed');
+  const ordinaryAfter=grid.measurePath([p,q]).distance;
+  if(!number(ordinaryAfter) || Math.abs(ordinaryAfter-ordinary)>1e-6 || patch.hits!==n+2) throw Error('ordinary ruler probe failed');
   return true;
 }
 
-export async function activateIndependentAura({env=globalThis,loadVendor,helperURL}={}) {
+export async function activateIndependentAura({env=globalThis,loadVendor,loadVisual,helperURL}={}) {
   const {game,foundry}=env;
   if(!game.settings.get(MODULE_ID,SETTING)) return null;
   const dep=game.modules.get('auraeffects');
@@ -209,7 +242,7 @@ export async function activateIndependentAura({env=globalThis,loadVendor,helperU
   try {
     const vendor=await loadVendor();
     const SquareGrid=foundry?.grid?.SquareGrid;
-    if(typeof SquareGrid!=='function'||typeof vendor?.updateAllVisualizations!=='function'||
+    if(typeof SquareGrid!=='function'||
        typeof env.PIXI?.Circle!=='function'||typeof env.PIXI?.Polygon!=='function') throw Error('vendor/Foundry graphics API missing');
     const enabled=()=>active||probing;
     distancePatch=installDistancePatch(SquareGrid,helperURL,{isEnabled:enabled});
@@ -217,11 +250,16 @@ export async function activateIndependentAura({env=globalThis,loadVendor,helperU
     probing=true;
     probeDistance(SquareGrid,vendor.getTokenToTokenDistance,distancePatch);
     probing=false;
-    visualPatch=installVisualPatch(vendor.AuraPointEffectSource,env,()=>active);
+    // Use the actual browser-resolved helper URL observed by the successful
+    // probe to import sibling modules. Avoid patching a separate class
+    // instance loaded via an alternate redirect URL on Forge.
+    const visualVendor=loadVisual ? await loadVisual(distancePatch.matchedHelperURL) : vendor;
+    if(typeof visualVendor?.updateAllVisualizations!=='function') throw Error('vendor visualization API missing');
+    visualPatch=installVisualPatch(visualVendor.AuraPointEffectSource,env,()=>active);
     if(!visualPatch) throw Error('visual wrapper unavailable');
     active=true;
-    console.info('[Coast Forge] Independent Aura Distance enabled; live distance probe passed.');
-    return {distancePatch,visualPatch,refresh:vendor.updateAllVisualizations,
+    console.info('[Coast Forge] Independent Aura Distance enabled; live distance probe passed.', distancePatch.matchedHelperURL);
+    return {distancePatch,visualPatch,refresh:visualVendor.updateAllVisualizations,
       verify:()=>probeDistance(SquareGrid,vendor.getTokenToTokenDistance,distancePatch),
       disable(){active=false;visualPatch.restore();distancePatch.restore();}};
   }catch(error){
@@ -249,15 +287,19 @@ if(globalThis.Hooks){
   // Start loading before the canvas if possible; ready refreshes any existing
   // visuals. The startup promise is shared and activation is never repeated.
   let pending;
-  const helperURL=new URL('../../auraeffects/scripts/helpers.mjs',import.meta.url).href;
-  const start=()=>pending??=activateIndependentAura({helperURL,loadVendor:async()=>{
-    const [helpers,source,visual]=await Promise.all([
-      import(helperURL),
-      import(new URL('../../auraeffects/scripts/AuraPointEffectSource.mjs',import.meta.url).href),
-      import(new URL('../../auraeffects/scripts/auraVisualization.mjs',import.meta.url).href)
-    ]);
-    return {...helpers,...source,...visual};
-  }}).catch(error=>{warnOnce('startup failed; original behavior retained',error);return null;});
+  const start=()=>pending??=(async()=>{
+    const helperURL=resolveHelperRoute();
+    return activateIndependentAura({helperURL,
+      loadVendor:()=>import(helperURL),
+      loadVisual:async matchedURL=>{
+        const [source,visual]=await Promise.all([
+          import(new URL('./AuraPointEffectSource.mjs',matchedURL).href),
+          import(new URL('./auraVisualization.mjs',matchedURL).href)
+        ]);
+        return {...source,...visual};
+      }
+    });
+  })().catch(error=>{warnOnce('startup failed; original behavior retained',error);return null;});
   Hooks.once('setup',()=>{void start();});
   Hooks.once('ready',async()=>{
     try{
@@ -269,7 +311,7 @@ if(globalThis.Hooks){
       }
       installed.verify();
       if(globalThis.canvas?.ready&&canvas.effects?.auraEffects) installed.refresh();
-      console.info('[Coast Forge] Independent Aura Distance ready (0.2.4-test.1).');
+      console.info('[Coast Forge] Independent Aura Distance ready (0.2.5).');
     }catch(error){
       const installed=await pending?.catch(()=>null);installed?.disable();
       warnOnce('ready refresh failed; both patches disabled',error);
