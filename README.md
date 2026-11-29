@@ -1,6 +1,13 @@
-# Coast Forge Importer – v0.2.2
+# Coast Forge Importer – v0.2.3
 
 Foundry VTT v13 / dnd5e 5.x (Referenz 5.2.5), D&D 2024. Midi-QOL und DAE können installiert bleiben. Die Automatisierung einzelner importierter Mechaniken ist jeweils in Foundry zu prüfen.
+
+## Neu in v0.2.3 — Precise Aura Rendering (experimental)
+
+- Optional world setting **Precise Aura Rendering**, default off, reload all clients after changing it. Requires Foundry v13, Aura Effects exactly 1.5.2, square grid, Exact diagonals and Show Circles with Exact Diagonals. No reimport.
+- Corrects the planar drawn boundary of existing and newly imported auras. One-cell sources use the actual radius; large footprints use an approximate union of occupied cell-center circles when supported. Unsupported geometries keep the native rendering. This is not a target-eligibility indicator: elevation, disposition, filters, walls and receiver footprint may still matter.
+- The isolated visual wrapper does not change item data, effect propagation, movement, distance rules, Midi-QOL, or automatic expiry. No libWrapper dependency. Native clipping is retained; its live behavior needs testing. Disable and reload for original rendering. See PRECISE-AURA-QA.md and COAST_FORGE_STANDARD_v2.19.md.
+- This package was built from the complete supplied v0.2.2 GitHub source (76 files). Baseline: 192/192 tests passed; merged v0.2.3: 223/223 tests passed (192 original + 31 new). All prior tests and QA documents are retained in the source ZIP. Merge into the existing repository; do not delete unrelated repository files. Live Foundry/Forge verification remains outstanding.
 
 ## Neu in v0.1.2 – individuelle Item-Icons
 
@@ -19,8 +26,8 @@ Repository: https://github.com/Lemurensohn/coast-forge-importer
 Manifest: https://github.com/Lemurensohn/coast-forge-importer/releases/latest/download/module.json
 
 1. Bestehende Welt sichern. Die Version zunächst in einer Testwelt prüfen.
-2. Inhalt von `coast-forge-importer-github-source-v0.2.2.zip` in das vorhandene GitHub-Repository übernehmen (Dateien zusammenführen/überschreiben, nicht das Repository löschen). Vorhandene ältere Tests, Beispiele, IMPORT_FORMAT.md und QA-Dokumentation beibehalten. `module.json` gehört ins Repository-Stammverzeichnis.
-3. GitHub-Release mit neuem Tag `v0.2.2` erstellen. Die separate `module.json` und `coast-forge-importer-v0.2.2.zip` als Release-Assets anhängen, dann veröffentlichen. Die Release-ZIP nicht erneut komprimieren: das Manifest befindet sich bereits im Archiv-Stammverzeichnis.
+2. Inhalt von `coast-forge-importer-github-source-v0.2.3.zip` in das vorhandene GitHub-Repository übernehmen (Dateien zusammenführen/überschreiben, nicht das Repository löschen). Vorhandene ältere Tests, Beispiele, IMPORT_FORMAT.md und QA-Dokumentation beibehalten. `module.json` gehört ins Repository-Stammverzeichnis.
+3. GitHub-Release mit neuem Tag `v0.2.3` erstellen. Die separate `module.json` und `coast-forge-importer-v0.2.3.zip` als Release-Assets anhängen, dann veröffentlichen. Die Release-ZIP nicht erneut komprimieren: das Manifest befindet sich bereits im Archiv-Stammverzeichnis.
 4. Auf The Forge das Custom-Modul aktualisieren. Wenn der automatische Update-Check die Version noch nicht erkennt, dasselbe Manifest für den Update-/Installationsvorgang verwenden. Welt neu starten bzw. Browser neu laden und Modulversion prüfen.
 5. In Foundry als GM im Item-Verzeichnis **Coast Forge Import** öffnen. Alternativ im Script-Makro: `game.modules.get("coast-forge-importer").api.open();`
 6. JSON/TXT auswählen oder JSON-Text einfügen, Ziel wählen und auf **Vorschau prüfen** klicken. Pro Item optional **Bild wählen**, Bild auswählen, Vorschau kontrollieren und anschließend **Importieren**.
