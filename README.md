@@ -1,8 +1,16 @@
-# Coast Forge Importer – v0.2.5
+# Coast Forge Importer – v0.2.6
 
 Foundry VTT v13 / dnd5e 5.x (Referenz 5.2.5), D&D 2024. Midi-QOL und DAE können installiert bleiben. Die Automatisierung einzelner importierter Mechaniken ist jeweils in Foundry zu prüfen.
 
-## Neu in v0.2.5 — Forge Aura CDN Compatibility
+## Neu in v0.2.6 — Stability & Cleanup
+
+- Native Aura Effects 1.5.2 integration restored as the only aura runtime. The two experimental patches from v0.2.3–v0.2.5 are no longer loaded or registered; both scripts are retained in the development source solely for historical tests and excluded from the installable ZIP. No changes to the original 15 runtime scripts.
+- Foundry Grid Diagonals: Equidistant for normal D&D square-grid distances. Aura Effects handles square drawing, recipient selection, transfer and removal. The optional native circle setting is not needed. Coast Forge does not modify global grid or aura settings.
+- Before changing versions, preferably deactivate Independent Aura Distance in v0.2.5, reload every client and toggle active sources off/on. After updating, reload every client again and toggle source effects as needed to recalculate native recipients. Old experimental world-setting values are ignored, not deleted or migrated. No changes to saved Items, Actors, Effects, or other documents. No reimport required. Keep Aura Effects enabled.
+- Advanced Summoning and the native importer remain unchanged. The user reports that the Advanced Summoning live checklist passed previously. v0.2.6 itself still requires a short live smoke test.
+- Regular release tag v0.2.6; stable latest manifest URL, exact versioned ZIP URL. No pre-release suffixes. See Standard v2.22, CAPABILITY-AUDIT-v0.2.6.md and TEST-RESULTS-v0.2.6.txt. Historical instructions below describe their respective releases and are not current configuration instructions. Older duration examples are superseded by the manual-expiry rule.
+
+## Historisch: v0.2.5 — Forge Aura CDN Compatibility (retired)
 
 - Fixes the reported `vendor caller/2D probe failed` on Forge Bazaar. Foundry's world-route helper can execute at the pinned `assets.forge-vtt.com/bazaar/modules/auraeffects/1.5.2/scripts/helpers.mjs` CDN URL. Both immediate vendor frames must still match the same approved URL and exact function names. Non-Forge hosts do not get the CDN alias.
 - The actual world route is obtained with Foundry's `getRoute`; after the live probe succeeds, visual sibling modules are imported from the observed canonical helper URL to avoid duplicate module class identities.
@@ -42,9 +50,9 @@ Repository: https://github.com/Lemurensohn/coast-forge-importer
 Manifest: https://github.com/Lemurensohn/coast-forge-importer/releases/latest/download/module.json
 
 1. Bestehende Welt sichern. Die Version zunächst in einer Testwelt prüfen.
-2. Inhalt von `coast-forge-importer-github-source-v0.2.4-test.1.zip` in das vorhandene GitHub-Repository übernehmen (Dateien zusammenführen/überschreiben, nicht das Repository löschen). Vorhandene ältere Tests, Beispiele, IMPORT_FORMAT.md und QA-Dokumentation beibehalten. `module.json` gehört ins Repository-Stammverzeichnis.
-3. GitHub **Pre-release** mit Tag `v0.2.4-test.1` erstellen. Die separate `module.json` und `coast-forge-importer-v0.2.4-test.1.zip` als Release-Assets anhängen. Nicht als Latest markieren. Die Release-ZIP nicht erneut komprimieren: das Manifest befindet sich bereits im Archiv-Stammverzeichnis.
-4. Auf The Forge das Custom-Modul aktualisieren. Wenn der automatische Update-Check die Version noch nicht erkennt, dasselbe Manifest für den Update-/Installationsvorgang verwenden. Welt neu starten bzw. Browser neu laden und Modulversion prüfen.
+2. Inhalt von `coast-forge-importer-github-source-v0.2.6.zip` in das vorhandene GitHub-Repository übernehmen (Dateien zusammenführen/überschreiben, nicht das Repository löschen). Vorhandene ältere Tests, Beispiele, IMPORT_FORMAT.md und QA-Dokumentation beibehalten. `module.json` gehört ins Repository-Stammverzeichnis.
+3. Regulären GitHub-Release mit Tag `v0.2.6` erstellen. Die separate `module.json` und `coast-forge-importer-v0.2.6.zip` als Release-Assets anhängen. Als Latest veröffentlichen, nicht als Pre-release. Die Release-ZIP nicht erneut komprimieren: das Manifest befindet sich bereits im Archiv-Stammverzeichnis.
+4. Auf The Forge das Custom-Modul aktualisieren. Wenn der automatische Update-Check die Version noch nicht erkennt, dasselbe Manifest für den Update-/Installationsvorgang verwenden. Browser neu laden und Modulversion prüfen. Forge-Server nur dann vollständig neu starten, wenn weiterhin die alte Version geladen wird.
 5. In Foundry als GM im Item-Verzeichnis **Coast Forge Import** öffnen. Alternativ im Script-Makro: `game.modules.get("coast-forge-importer").api.open();`
 6. JSON/TXT auswählen oder JSON-Text einfügen, Ziel wählen und auf **Vorschau prüfen** klicken. Pro Item optional **Bild wählen**, Bild auswählen, Vorschau kontrollieren und anschließend **Importieren**.
 7. Wenn die gewünschte Datei noch nicht in der Forge Assets Library liegt und der FilePicker keinen Upload zulässt, zuerst über die Assets Library hochladen und dann im FilePicker auswählen.
